@@ -76,6 +76,8 @@ python deploy/build_site.py --out site --backend-url https://<ten-mien>.ngrok-fr
 cd site && vercel deploy --prod      # chỉ cần làm một lần khi tên miền không đổi
 ```
 
+Vercel tự deploy từ nhánh `main` khi Root Directory = `site` (Settings → Build and Deployment); `site/` đã được commit vào Git.
+
 ### 1. Khởi chạy MongoDB (Docker)
 ```bash
 docker run -d --name lyrics_mongo -p 27017:27017 -v mongo_lyrics_data:/data/db --restart unless-stopped mongo:7.0
