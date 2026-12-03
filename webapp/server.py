@@ -33,6 +33,13 @@ from starlette.responses import FileResponse, JSONResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
+# Windows console/uvicorn mặc định cp1252 → print tiếng Việt (vd trong audio_encoder) ném UnicodeEncodeError
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -58,37 +65,43 @@ _infer_lock = threading.Lock()
 
 def _load_all_systems():
     try:
-        import faiss
-        import torch
         from sentence_transformers import SentenceTransformer
-        from transformers import pipeline
+        from asr_engine import ASREngine
 
         _state["stage"] = "Đang nạp Whisper..."
-        device = "cuda:0" if torch.cuda.is_available() else "cpu"
-        _models["whisper"] = pipeline(
-            "automatic-speech-recognition",
-            model=WHISPER_MODEL,
-            device=device,
-            torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
-            generate_kwargs={"task": "transcribe", "language": WHISPER_LANGUAGE}
-        )
+        _models["whisper"] = ASREngine()
+        _models["whisper"].warmup()
+        _state["asr"] = _models["whisper"].label
         _state["stage"] = "Đang nạp SBERT & FAISS..."
         _models["sbert"] = SentenceTransformer(SBERT_MODEL, device="cpu")
-        _load_lyrics_index()
         _models["tracks"] = get_tracks_collection()
+        _state["stage"] = "Đang dựng chỉ mục lời chịu lỗi..."
+        _load_lyrics_index()
         _state["ready"] = True
         _state["stage"] = "Sẵn sàng"
     except Exception as e:  # pragma: no cover - hiển thị lỗi lên UI
         _state["error"] = str(e)
         _state["stage"] = "Lỗi khi nạp mô hình"
+        return
+    # CLAP nặng (~600MB): nạp sẵn ngay sau khi nhánh lời đã dùng được,
+    # để request hybrid đầu tiên không phải chờ thêm 10-20s.
+    try:
+        from audio_encoder import warmup_clap
+        warmup_clap()  # không giữ _infer_lock: CLAP có khóa nạp riêng, request lời không phải chờ
+        _state["clap_ready"] = True
+    except Exception as e:  # CLAP lỗi không chặn tìm kiếm qua lời
+        _state["clap_error"] = str(e)
 
 
 def _load_lyrics_index():
-    """Nạp (hoặc nạp lại sau khi AI Agent cập nhật) FAISS index lời bài hát."""
+    """Nạp (hoặc nạp lại sau khi AI Agent cập nhật) FAISS index + chỉ mục chịu lỗi."""
     import faiss
+    from lyrics_retriever import LyricsRetriever
     _models["index"] = faiss.read_index(str(FAISS_INDEX_PATH))
     with open(str(ID_MAPPING_PATH), "r", encoding="utf-8") as f:
         _models["mapping"] = json.load(f)
+    _models["retriever"] = LyricsRetriever(
+        _models["sbert"], _models["index"], _models["mapping"], _models["tracks"])
 
 
 @asynccontextmanager
@@ -109,8 +122,24 @@ def _resolve_path(raw_path):
     return safe_path
 
 
+def _remap_dataset_path(path):
+    """Đường dẫn tuyệt đối lưu trong DB có thể thuộc máy khác (vd. D:/... khi chạy trong Docker):
+    nếu không tồn tại, thử tìm theo tên tệp trong dataset/snippets rồi dataset/full_audio."""
+    if not path:
+        return path
+    if os.path.exists(path):
+        return path
+    name = os.path.basename(str(path).replace("\\", "/"))
+    for sub in ("snippets", "full_audio"):
+        cand = DATASET_DIR / sub / name
+        if name and cand.exists():
+            return str(cand)
+    return path
+
+
 def _audio_url(path):
     """Chuyển đường dẫn file trong dataset/ thành URL /media/... (None nếu ngoài dataset)."""
+    path = _remap_dataset_path(path)
     if not path or not os.path.exists(path):
         return None
     try:
@@ -176,40 +205,8 @@ def _not_ready():
 # 3. LOGIC TÌM KIẾM (tương đương demoweb.py)
 # ==========================================
 def search_from_text(query_text, top_k=3):
-    sbert, index = _models["sbert"], _models["index"]
-    mapping, tracks_col = _models["mapping"], _models["tracks"]
-    query_vector = sbert.encode([query_text], normalize_embeddings=True)
-    fetch_k = min(40, index.ntotal)
-    distances, indices = index.search(np.array(query_vector).astype("float32"), fetch_k)
-    seen_ids, seen_songs, results = set(), set(), []
-    for i in range(fetch_k):
-        if len(results) >= top_k:
-            break
-        match_info = mapping[indices[0][i]]
-        mongo_id = match_info["mongo_id"]
-        if mongo_id in seen_ids:
-            continue
-        seen_ids.add(mongo_id)
-        track = tracks_col.find_one({"_id": mongo_id})
-        if not track:
-            continue
-        title = track["metadata"]["title"]
-        artist = track["metadata"]["artist"]
-        artist_str = ", ".join(artist) if isinstance(artist, list) else str(artist)
-        sig = (title.strip().lower(), artist_str.strip().lower())
-        if sig in seen_songs:
-            continue
-        seen_songs.add(sig)
-        results.append({
-            "video_id": mongo_id,
-            "title": title,
-            "artist": artist_str,
-            "matched_line": match_info["matched_line"],
-            "score": float(distances[0][i]),
-            "audio_path": _resolve_path(track.get("snippet", {}).get("path")),
-            "full_lyrics": track.get("lyrics", {}).get("full_text", "")
-        })
-    return results
+    """Tìm theo lời: SBERT + n-gram ngữ âm + khớp mờ (xem lyrics_retriever.py)."""
+    return _models["retriever"].search(query_text, top_k=top_k)
 
 
 def _lyrics_payload(results, transcription=None):
@@ -230,33 +227,59 @@ def _lyrics_payload(results, transcription=None):
     return payload
 
 
+def _round_timings(t):
+    return {k: (round(v, 3) if isinstance(v, float) else v) for k, v in t.items()}
+
+
 def _run_audio_search(mode, audio_path):
-    from audio_encoder import validate_audio_duration
+    import time
+    from audio_utils import load_audio, best_window, peak_normalize
+    from config import MAX_QUERY_DURATION
 
     if mode == "hybrid":
         from hybrid_engine import search_hybrid
+        timings = {}
         results, trans, msg = search_hybrid(
             audio_path, _models["whisper"], _models["sbert"], _models["index"],
-            _models["mapping"], _models["tracks"], top_k=3, min_duration=MIN_AUDIO_DURATION
+            _models["mapping"], _models["tracks"], top_k=3, min_duration=MIN_AUDIO_DURATION,
+            retriever=_models["retriever"], timings=timings,
+            skip_audio_if_unloaded=True,
         )
+        print(f"[hybrid] {_round_timings(timings)}", flush=True)
         if msg.startswith("⚠️"):
             return {"mode": mode, "error": _clean(msg)}
         if not results:
             return {"mode": mode, "error": "Không tìm thấy bài hát phù hợp!"}
         clean_trans = trans if trans and trans != "Nhiễu/Không nghe rõ" and not trans.startswith("Lỗi") else None
         return {"mode": mode, "transcription": clean_trans, "elapsed": msg,
+                "timings": _round_timings(timings),
                 "results": [_serialize(r) for r in results]}
 
     # mode == "lyrics"
-    import librosa
-    is_valid, _, msg = validate_audio_duration(audio_path, min_duration=MIN_AUDIO_DURATION)
-    if not is_valid:
-        return {"mode": mode, "error": _clean(msg)}
-    audio_array, sr = librosa.load(audio_path, sr=16000)
-    text = _models["whisper"]({"array": audio_array, "sampling_rate": sr})["text"].strip()
+    t0 = time.perf_counter()
+    try:
+        y = load_audio(audio_path)
+    except Exception as e:
+        return {"mode": mode, "error": f"Lỗi đọc file âm thanh: {e}"}
+    duration = len(y) / 16000
+    if duration < MIN_AUDIO_DURATION:
+        return {"mode": mode, "error": (
+            f"Đoạn âm thanh quá ngắn ({duration:.1f}s). Vui lòng thu âm hoặc cung cấp "
+            f"ít nhất {MIN_AUDIO_DURATION:.1f} giây để AI nhận diện chính xác!")}
+    y = peak_normalize(best_window(y, 16000, MAX_QUERY_DURATION))
+    timings = {"decode": time.perf_counter() - t0}
+    asr = _models["whisper"].transcribe(y)
+    text = asr["text"]
+    timings["asr"] = asr["elapsed"]
     if not text or len(text) < 5:
         return {"mode": mode, "error": "AI không nghe rõ lời bài hát hoặc đoạn thu âm quá ồn. Vui lòng thử lại!"}
-    return _lyrics_payload(search_from_text(text), transcription=text)
+    t = time.perf_counter()
+    payload = _lyrics_payload(search_from_text(text), transcription=text)
+    timings["lyrics_search"] = time.perf_counter() - t
+    timings["total"] = time.perf_counter() - t0
+    print(f"[lyrics] {_round_timings(timings)}", flush=True)
+    payload["timings"] = _round_timings(timings)
+    return payload
 
 
 def _run_agent(limit, source, query):
@@ -389,7 +412,7 @@ async def analyze(request):
         track = get_tracks_collection().find_one({"_id": track_id})
         if not track:
             return {"error": "Không tìm thấy bài hát"}
-        path = _resolve_path(track.get("snippet", {}).get("path"))
+        path = _remap_dataset_path(_resolve_path(track.get("snippet", {}).get("path")))
         if not os.path.exists(path):
             return {"error": f"Không tìm thấy file audio: {path}"}
         artist = track["metadata"]["artist"]

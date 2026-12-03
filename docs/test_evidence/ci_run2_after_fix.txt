@@ -1,0 +1,18 @@
+.....................................................F.............      [100%]
+================================== FAILURES ===================================
+_________________ test_sv02_resolve_path_backslash_normalised _________________
+
+    def test_sv02_resolve_path_backslash_normalised():
+        import webapp.server as srv
+>       assert "\\" not in srv._resolve_path("dataset\\snippets\\a.wav")
+E       AssertionError: assert '\\' not in 'D:\\Bob\\Ta...ippets/a.wav'
+E         
+E         '\\' is contained here:
+E           D:\Bob\TaiLieuHoc\SpokenLanguage\LyricsSearch\dataset/snippets/a.wav
+E         ?   +
+
+tests\test_server_utils.py:18: AssertionError
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_audio_encoder.py:5: could not import 'laion_clap': No module named 'laion_clap'
+FAILED tests/test_server_utils.py::test_sv02_resolve_path_backslash_normalised
+1 failed, 66 passed, 1 skipped in 31.55s

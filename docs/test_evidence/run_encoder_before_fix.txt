@@ -1,0 +1,20 @@
+.......F.                                                                [100%]
+================================== FAILURES ===================================
+__________________ test_en08_embedding_invariant_to_loudness __________________
+
+music = array([ 0.        ,  0.15732948,  0.2975836 , ..., -0.01773266,
+       -0.0202002 , -0.02080529], shape=(160000,), dtype=float32)
+
+    @pytest.mark.slow
+    def test_en08_embedding_invariant_to_loudness(music):
+        """DEF-05: dao dong am luong khong duoc lam doi huong vector (cosine > 0.99)."""
+        a = audio_encoder.encode_audio_array(music, SR)
+        b = audio_encoder.encode_audio_array(music * 0.3, SR)
+        cos = float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))
+>       assert cos > 0.99
+E       assert 0.9449307918548584 > 0.99
+
+tests\test_audio_encoder.py:58: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_audio_encoder.py::test_en08_embedding_invariant_to_loudness
+1 failed, 8 passed in 41.04s

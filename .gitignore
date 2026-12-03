@@ -9,3 +9,15 @@ __pycache__/
 pipeline/cookies.txt
 pipeline/*.exe
 .claude/
+
+# Audio đầy đủ, model đã convert, nhãn/benchmark sinh tự động (tái tạo bằng script)
+dataset/full_audio/
+dataset/asr_labels/
+dataset/benchmarks/
+models/
+
+.coverage
+site/
+junit.xml
+coverage.xml
+.vercel/

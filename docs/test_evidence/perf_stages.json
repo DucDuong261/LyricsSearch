@@ -1,0 +1,13 @@
+{
+  "stages_ms": {
+    "load_audio": 1.7726950012729503,
+    "best_window": 1.0989039999549277,
+    "peak_normalize": 2.1369594999123365,
+    "extract_features": 233.6742666666396,
+    "estimate_snr": 2.67636000062339,
+    "reduce_noise": 150.95996666544428
+  },
+  "audio": "-01oDwXKSuE.wav",
+  "clap_encode_ms": 410.05244000116363,
+  "cosine_search_ms": 0.056858949988964014
+}

@@ -1,0 +1,14 @@
+venv/
+.git/
+.github/
+__pycache__/
+docs/
+site/
+tests/
+skill/
+experiments/
+*.pdf
+.vercel/
+# Du lieu lon: gan vao container bang volume (xem docker-compose.yml), khong dong vao image
+dataset/
+.env

@@ -1,0 +1,337 @@
+...............FFFFFFFFFF...................FF                           [100%]
+================================== FAILURES ===================================
+__________________________ test_pp01_module_imports ___________________________
+
+    def test_pp01_module_imports():
+        """Module phai import duoc tren moi truong cai tu requirements.txt."""
+>       import audio_preprocess  # noqa: F401
+        ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_audio_preprocess.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """
+    Module C: Tiền xử lý & Nâng cao chất lượng Âm thanh
+    =====================================================
+    Áp dụng các kỹ thuật xử lý tín hiệu để cải thiện chất lượng audio
+    trước khi đưa vào mô hình Whisper nhận diện.
+    
+    Bao gồm:
+      1. Noise Reduction (Khử nhiễu bằng Spectral Gating)
+      2. Audio Normalization (Chuẩn hóa biên độ)
+      3. Voice Activity Detection (Phát hiện đoạn có giọng nói)
+      4. So sánh WER trước/sau tiền xử lý
+    """
+    
+    import os
+    import numpy as np
+    import librosa
+    import soundfile as sf
+>   import noisereduce as nr
+E   ModuleNotFoundError: No module named 'noisereduce'
+
+audio_preprocess.py:18: ModuleNotFoundError
+_____________________ test_pp02_normalize_hits_target_rms _____________________
+
+    def test_pp02_normalize_hits_target_rms():
+>       from audio_preprocess import normalize_audio
+
+tests\test_audio_preprocess.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """
+    Module C: Tiền xử lý & Nâng cao chất lượng Âm thanh
+    =====================================================
+    Áp dụng các kỹ thuật xử lý tín hiệu để cải thiện chất lượng audio
+    trước khi đưa vào mô hình Whisper nhận diện.
+    
+    Bao gồm:
+      1. Noise Reduction (Khử nhiễu bằng Spectral Gating)
+      2. Audio Normalization (Chuẩn hóa biên độ)
+      3. Voice Activity Detection (Phát hiện đoạn có giọng nói)
+      4. So sánh WER trước/sau tiền xử lý
+    """
+    
+    import os
+    import numpy as np
+    import librosa
+    import soundfile as sf
+>   import noisereduce as nr
+E   ModuleNotFoundError: No module named 'noisereduce'
+
+audio_preprocess.py:18: ModuleNotFoundError
+___________________ test_pp03_normalize_clips_to_unit_range ___________________
+
+    def test_pp03_normalize_clips_to_unit_range():
+>       from audio_preprocess import normalize_audio
+
+tests\test_audio_preprocess.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """
+    Module C: Tiền xử lý & Nâng cao chất lượng Âm thanh
+    =====================================================
+    Áp dụng các kỹ thuật xử lý tín hiệu để cải thiện chất lượng audio
+    trước khi đưa vào mô hình Whisper nhận diện.
+    
+    Bao gồm:
+      1. Noise Reduction (Khử nhiễu bằng Spectral Gating)
+      2. Audio Normalization (Chuẩn hóa biên độ)
+      3. Voice Activity Detection (Phát hiện đoạn có giọng nói)
+      4. So sánh WER trước/sau tiền xử lý
+    """
+    
+    import os
+    import numpy as np
+    import librosa
+    import soundfile as sf
+>   import noisereduce as nr
+E   ModuleNotFoundError: No module named 'noisereduce'
+
+audio_preprocess.py:18: ModuleNotFoundError
+_________________________ test_pp04_normalize_silence _________________________
+
+    def test_pp04_normalize_silence():
+>       from audio_preprocess import normalize_audio
+
+tests\test_audio_preprocess.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """
+    Module C: Tiền xử lý & Nâng cao chất lượng Âm thanh
+    =====================================================
+    Áp dụng các kỹ thuật xử lý tín hiệu để cải thiện chất lượng audio
+    trước khi đưa vào mô hình Whisper nhận diện.
+    
+    Bao gồm:
+      1. Noise Reduction (Khử nhiễu bằng Spectral Gating)
+      2. Audio Normalization (Chuẩn hóa biên độ)
+      3. Voice Activity Detection (Phát hiện đoạn có giọng nói)
+      4. So sánh WER trước/sau tiền xử lý
+    """
+    
+    import os
+    import numpy as np
+    import librosa
+    import soundfile as sf
+>   import noisereduce as nr
+E   ModuleNotFoundError: No module named 'noisereduce'
+
+audio_preprocess.py:18: ModuleNotFoundError
+________________ test_pp05_vad_finds_segment_between_silences _________________
+
+    def test_pp05_vad_finds_segment_between_silences():
+>       from audio_preprocess import detect_voice_segments
+
+tests\test_audio_preprocess.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """
+    Module C: Tiền xử lý & Nâng cao chất lượng Âm thanh
+    =====================================================
+    Áp dụng các kỹ thuật xử lý tín hiệu để cải thiện chất lượng audio
+    trước khi đưa vào mô hình Whisper nhận diện.
+    
+    Bao gồm:
+      1. Noise Reduction (Khử nhiễu bằng Spectral Gating)
+      2. Audio Normalization (Chuẩn hóa biên độ)
+      3. Voice Activity Detection (Phát hiện đoạn có giọng nói)
+      4. So sánh WER trước/sau tiền xử lý
+    """
+    
+    import os
+    import numpy as np
+    import librosa
+    import soundfile as sf
+>   import noisereduce as nr
+E   ModuleNotFoundError: No module named 'noisereduce'
+
+audio_preprocess.py:18: ModuleNotFoundError
+___________________ test_pp06_vad_all_silence_returns_empty ___________________
+
+    def test_pp06_vad_all_silence_returns_empty():
+>       from audio_preprocess import detect_voice_segments
+
+tests\test_audio_preprocess.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """
+    Module C: Tiền xử lý & Nâng cao chất lượng Âm thanh
+    =====================================================
+    Áp dụng các kỹ thuật xử lý tín hiệu để cải thiện chất lượng audio
+    trước khi đưa vào mô hình Whisper nhận diện.
+    
+    Bao gồm:
+      1. Noise Reduction (Khử nhiễu bằng Spectral Gating)
+      2. Audio Normalization (Chuẩn hóa biên độ)
+      3. Voice Activity Detection (Phát hiện đoạn có giọng nói)
+      4. So sánh WER trước/sau tiền xử lý
+    """
+    
+    import os
+    import numpy as np
+    import librosa
+    import soundfile as sf
+>   import noisereduce as nr
+E   ModuleNotFoundError: No module named 'noisereduce'
+
+audio_preprocess.py:18: ModuleNotFoundError
+___________________ test_pp07_vad_drops_too_short_segments ____________________
+
+    def test_pp07_vad_drops_too_short_segments():
+>       from audio_preprocess import detect_voice_segments
+
+tests\test_audio_preprocess.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """
+    Module C: Tiền xử lý & Nâng cao chất lượng Âm thanh
+    =====================================================
+    Áp dụng các kỹ thuật xử lý tín hiệu để cải thiện chất lượng audio
+    trước khi đưa vào mô hình Whisper nhận diện.
+    
+    Bao gồm:
+      1. Noise Reduction (Khử nhiễu bằng Spectral Gating)
+      2. Audio Normalization (Chuẩn hóa biên độ)
+      3. Voice Activity Detection (Phát hiện đoạn có giọng nói)
+      4. So sánh WER trước/sau tiền xử lý
+    """
+    
+    import os
+    import numpy as np
+    import librosa
+    import soundfile as sf
+>   import noisereduce as nr
+E   ModuleNotFoundError: No module named 'noisereduce'
+
+audio_preprocess.py:18: ModuleNotFoundError
+________________ test_pp08_extract_voice_only_shortens_signal _________________
+
+    def test_pp08_extract_voice_only_shortens_signal():
+>       from audio_preprocess import extract_voice_only
+
+tests\test_audio_preprocess.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """
+    Module C: Tiền xử lý & Nâng cao chất lượng Âm thanh
+    =====================================================
+    Áp dụng các kỹ thuật xử lý tín hiệu để cải thiện chất lượng audio
+    trước khi đưa vào mô hình Whisper nhận diện.
+    
+    Bao gồm:
+      1. Noise Reduction (Khử nhiễu bằng Spectral Gating)
+      2. Audio Normalization (Chuẩn hóa biên độ)
+      3. Voice Activity Detection (Phát hiện đoạn có giọng nói)
+      4. So sánh WER trước/sau tiền xử lý
+    """
+    
+    import os
+    import numpy as np
+    import librosa
+    import soundfile as sf
+>   import noisereduce as nr
+E   ModuleNotFoundError: No module named 'noisereduce'
+
+audio_preprocess.py:18: ModuleNotFoundError
+_______________________ test_pp09_denoise_improves_snr ________________________
+
+    def test_pp09_denoise_improves_snr():
+>       from audio_preprocess import reduce_noise
+
+tests\test_audio_preprocess.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """
+    Module C: Tiền xử lý & Nâng cao chất lượng Âm thanh
+    =====================================================
+    Áp dụng các kỹ thuật xử lý tín hiệu để cải thiện chất lượng audio
+    trước khi đưa vào mô hình Whisper nhận diện.
+    
+    Bao gồm:
+      1. Noise Reduction (Khử nhiễu bằng Spectral Gating)
+      2. Audio Normalization (Chuẩn hóa biên độ)
+      3. Voice Activity Detection (Phát hiện đoạn có giọng nói)
+      4. So sánh WER trước/sau tiền xử lý
+    """
+    
+    import os
+    import numpy as np
+    import librosa
+    import soundfile as sf
+>   import noisereduce as nr
+E   ModuleNotFoundError: No module named 'noisereduce'
+
+audio_preprocess.py:18: ModuleNotFoundError
+_____________________ test_pp10_preprocess_pipeline_info ______________________
+
+wav_path = 'C:\\Users\\Thich Minh Duc\\AppData\\Local\\Temp\\pytest-of-Thich Minh Duc\\pytest-10\\test_pp10_preprocess_pipeline_0\\music.wav'
+tmp_path = WindowsPath('C:/Users/Thich Minh Duc/AppData/Local/Temp/pytest-of-Thich Minh Duc/pytest-10/test_pp10_preprocess_pipeline_0')
+
+    def test_pp10_preprocess_pipeline_info(wav_path, tmp_path):
+>       from audio_preprocess import preprocess_audio
+
+tests\test_audio_preprocess.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """
+    Module C: Tiền xử lý & Nâng cao chất lượng Âm thanh
+    =====================================================
+    Áp dụng các kỹ thuật xử lý tín hiệu để cải thiện chất lượng audio
+    trước khi đưa vào mô hình Whisper nhận diện.
+    
+    Bao gồm:
+      1. Noise Reduction (Khử nhiễu bằng Spectral Gating)
+      2. Audio Normalization (Chuẩn hóa biên độ)
+      3. Voice Activity Detection (Phát hiện đoạn có giọng nói)
+      4. So sánh WER trước/sau tiền xử lý
+    """
+    
+    import os
+    import numpy as np
+    import librosa
+    import soundfile as sf
+>   import noisereduce as nr
+E   ModuleNotFoundError: No module named 'noisereduce'
+
+audio_preprocess.py:18: ModuleNotFoundError
+_____________ test_cf04_clap_model_name_matches_loaded_checkpoint _____________
+
+    def test_cf04_clap_model_name_matches_loaded_checkpoint():
+        """Ten mo hinh trong config phai mo ta dung kien truc ma audio_encoder that su nap."""
+        src = (ROOT / "audio_encoder.py").read_text(encoding="utf-8")
+        amodel = re.search(r"amodel\s*=\s*['\"]([^'\"]+)['\"]", src).group(1)
+>       assert amodel.lower() in config.CLAP_MODEL.lower()
+E       AssertionError: assert 'htsat-tiny' in 'laion/larger_clap_music_and_speech'
+E        +  where 'htsat-tiny' = <built-in method lower of str object at 0x00000239E7E2DEF0>()
+E        +    where <built-in method lower of str object at 0x00000239E7E2DEF0> = 'HTSAT-tiny'.lower
+E        +  and   'laion/larger_clap_music_and_speech' = <built-in method lower of str object at 0x00000239B7105A20>()
+E        +    where <built-in method lower of str object at 0x00000239B7105A20> = 'laion/larger_clap_music_and_speech'.lower
+E        +      where 'laion/larger_clap_music_and_speech' = config.CLAP_MODEL
+
+tests\test_fusion_config.py:75: AssertionError
+____________________ test_cf05_requirements_cover_imports _____________________
+
+    def test_cf05_requirements_cover_imports():
+        """Moi thu vien ben thu ba duoc import boi module cua he thong phai co trong requirements.txt."""
+        req = (ROOT / "requirements.txt").read_text(encoding="utf-8", errors="ignore").lower().replace("_", "-")
+        for mod in ("noisereduce", "librosa", "soundfile", "laion-clap", "faiss", "starlette"):
+>           assert mod in req, f"{mod} thieu trong requirements.txt"
+E           AssertionError: noisereduce thieu trong requirements.txt
+E           assert 'noisereduce' in '# core database & env\npymongo>=4.6.0\npython-dotenv>=1.0.0\nrequests>=2.31.0\n\n# audio & scraping\nytmusicapi>=1.7....df n-gram ký tự\n\n# vector db\nqdrant-client>=1.8.0\n\n# web ui\nstreamlit>=1.32.0\naudio-recorder-streamlit>=0.0.8\n'
+
+tests\test_fusion_config.py:82: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_audio_preprocess.py::test_pp01_module_imports - ModuleNotFo...
+FAILED tests/test_audio_preprocess.py::test_pp02_normalize_hits_target_rms - ...
+FAILED tests/test_audio_preprocess.py::test_pp03_normalize_clips_to_unit_range
+FAILED tests/test_audio_preprocess.py::test_pp04_normalize_silence - ModuleNo...
+FAILED tests/test_audio_preprocess.py::test_pp05_vad_finds_segment_between_silences
+FAILED tests/test_audio_preprocess.py::test_pp06_vad_all_silence_returns_empty
+FAILED tests/test_audio_preprocess.py::test_pp07_vad_drops_too_short_segments
+FAILED tests/test_audio_preprocess.py::test_pp08_extract_voice_only_shortens_signal
+FAILED tests/test_audio_preprocess.py::test_pp09_denoise_improves_snr - Modul...
+FAILED tests/test_audio_preprocess.py::test_pp10_preprocess_pipeline_info - M...
+FAILED tests/test_fusion_config.py::test_cf04_clap_model_name_matches_loaded_checkpoint
+FAILED tests/test_fusion_config.py::test_cf05_requirements_cover_imports - As...
+12 failed, 34 passed in 36.05s

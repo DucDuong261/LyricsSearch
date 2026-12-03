@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="656.1pt" height="324.864pt" viewBox="0 0 656.1 324.864" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T10:28:36.452964</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 324.864 
+L 656.1 324.864 
+L 656.1 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18.36 215.6544 
+L 219.24 215.6544 
+L 219.24 29.376 
+L 18.36 29.376 
+z
+" clip-path="url(#p7226ff70f9)" style="fill: #ffffff; stroke: #1d4ed8; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 18.36 52.6608 
+L 219.24 52.6608 
+L 219.24 29.376 
+L 18.36 29.376 
+z
+" clip-path="url(#p7226ff70f9)" style="fill: #dbeafe; stroke: #1d4ed8; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 252.72 145.8 
+L 431.28 145.8 
+L 431.28 29.376 
+L 252.72 29.376 
+z
+" clip-path="url(#p7226ff70f9)" style="fill: #ffffff; stroke: #b45309; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 252.72 52.6608 
+L 431.28 52.6608 
+L 431.28 29.376 
+L 252.72 29.376 
+z
+" clip-path="url(#p7226ff70f9)" style="fill: #fef3c7; stroke: #b45309; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 459.18 169.0848 
+L 637.74 169.0848 
+L 637.74 29.376 
+L 459.18 29.376 
+z
+" clip-path="url(#p7226ff70f9)" style="fill: #ffffff; stroke: #6d28d9; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 459.18 52.6608 
+L 637.74 52.6608 
+L 637.74 29.376 
+L 459.18 29.376 
+z
+" clip-path="url(#p7226ff70f9)" style="fill: #ede9fe; stroke: #6d28d9; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 221.238501 73.728 
+Q 235.97816 73.728 250.71782 73.728 
+" clip-path="url(#p7226ff70f9)" style="fill: none; stroke: #334155; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 433.279182 73.728 
+Q 445.228906 73.728 457.178631 73.728 
+" clip-path="url(#p7226ff70f9)" style="fill: none; stroke: #334155; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10.5px; font-family: 'Times New Roman'; text-anchor: middle" x="118.8" y="43.530812" transform="rotate(-0 118.8 43.530812)">tracks (MongoDB)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="25.056" y="66.458805" transform="rotate(-0 25.056 66.458805)">_id: ObjectId</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="25.056" y="89.741496" transform="rotate(-0 25.056 89.741496)">video_id: string (PK)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="25.056" y="113.026296" transform="rotate(-0 25.056 113.026296)">title, artist: string</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="25.056" y="136.311096" transform="rotate(-0 25.056 136.311096)">lyrics: string</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="25.056" y="159.595896" transform="rotate(-0 25.056 159.595896)">lyrics_lines: [string]</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="25.056" y="182.880696" transform="rotate(-0 25.056 182.880696)">audio_path: string</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="25.056" y="206.165496" transform="rotate(-0 25.056 206.165496)">source: string</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10.5px; font-family: 'Times New Roman'; text-anchor: middle" x="342" y="43.533273" transform="rotate(-0 342 43.533273)">id_mapping.json</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="259.416" y="66.456696" transform="rotate(-0 259.416 66.456696)">chunk_id: int (FAISS)</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="259.416" y="89.741496" transform="rotate(-0 259.416 89.741496)">video_id: string (FK)</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="259.416" y="113.026296" transform="rotate(-0 259.416 113.026296)">line_start, line_end</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="259.416" y="136.311096" transform="rotate(-0 259.416 136.311096)">text: string</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10.5px; font-family: 'Times New Roman'; text-anchor: middle" x="548.46" y="43.530812" transform="rotate(-0 548.46 43.530812)">Qdrant: audio_embeddings</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="465.876" y="66.456696" transform="rotate(-0 465.876 66.456696)">id: int</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="465.876" y="89.741496" transform="rotate(-0 465.876 89.741496)">vector: float[512]</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="465.876" y="113.026296" transform="rotate(-0 465.876 113.026296)">payload.video_id (FK)</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="465.876" y="136.311096" transform="rotate(-0 465.876 136.311096)">payload.title, artist</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start" x="465.876" y="159.595896" transform="rotate(-0 465.876 159.595896)">payload.audio_path</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8px; font-family: 'Times New Roman'; text-anchor: middle" x="235.98" y="68.184" transform="rotate(-0 235.98 68.184)">1..*</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8px; font-family: 'Times New Roman'; text-anchor: middle" x="445.23" y="68.184" transform="rotate(-0 445.23 68.184)">1..1</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9.5px; font-family: 'Times New Roman'; text-anchor: middle" x="325.26" y="273.312" transform="rotate(-0 325.26 273.312)">Khóa nối: video_id (YouTube) — mỗi bài có 1 bản ghi MongoDB, nhiều đoạn lời trong FAISS, 1 vector CLAP trong Qdrant.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7226ff70f9">
+   <rect x="7.2" y="7.2" width="641.7" height="310.464"/>
+  </clipPath>
+ </defs>
+</svg>

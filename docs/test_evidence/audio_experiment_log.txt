@@ -1,0 +1,48 @@
+D:\Bob\TaiLieuHoc\SpokenLanguage\LyricsSearch\venv\Lib\site-packages\torch\functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\native\TensorShape.cpp:4223.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Đang tải mô hình CLAP Audio Encoder...
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 24/197 [00:00<00:00, 231.18it/s]Loading weights:  24%|██▍       | 48/197 [00:00<00:00, 213.25it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 702.81it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+pooler.dense.bias         | MISSING    | 
+pooler.dense.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+✅ CLAP Audio Encoder đã sẵn sàng!
+index 0/300
+index 20/300
+index 40/300
+index 60/300
+index 80/300
+index 100/300
+index 120/300
+index 140/300
+index 160/300
+index 180/300
+index 200/300
+index 220/300
+index 240/300
+index 260/300
+index 280/300
+clean {'top1': 0.29333333333333333, 'top3': 0.4866666666666667, 'top10': 0.66, 'mrr': 0.42032008531543663, 'latency_ms': 263.76997933354386}
+noise_20dB {'top1': 0.20666666666666667, 'top3': 0.38666666666666666, 'top10': 0.5533333333333333, 'mrr': 0.31943087204688275, 'latency_ms': 303.03569933224935}
+noise_10dB {'top1': 0.05333333333333334, 'top3': 0.16, 'top10': 0.3, 'mrr': 0.1431767419198306, 'latency_ms': 282.32661733287387}
+noise_0dB {'top1': 0.02, 'top3': 0.04, 'top10': 0.12666666666666668, 'mrr': 0.06010712921548136, 'latency_ms': 270.35141266668995}
+D:\Bob\TaiLieuHoc\SpokenLanguage\LyricsSearch\venv\Lib\site-packages\librosa\effects.py:448: FutureWarning: The `hop_length` parameter is deprecated as of 1.0 and will be removed in 1.1. It is unused in the current implementation.
+  stft_stretch = core.phase_vocoder(
+D:\Bob\TaiLieuHoc\SpokenLanguage\LyricsSearch\venv\Lib\site-packages\librosa\effects.py:448: FutureWarning: The `n_fft` parameter is deprecated as of 1.0 and will be removed in 1.1. It is unused in the current implementation.
+  stft_stretch = core.phase_vocoder(
+pitch_+2 {'top1': 0.06, 'top3': 0.12, 'top10': 0.30666666666666664, 'mrr': 0.13435785597435387, 'latency_ms': 270.2229593327502}
+pitch_-2 {'top1': 0.08, 'top3': 0.14666666666666667, 'top10': 0.31333333333333335, 'mrr': 0.15391688815163074, 'latency_ms': 284.62569800011505}
+tempo_0.9 {'top1': 0.09333333333333334, 'top3': 0.17333333333333334, 'top10': 0.30666666666666664, 'mrr': 0.1695478314987689, 'latency_ms': 287.19884266669396}
+tempo_1.1 {'top1': 0.09333333333333334, 'top3': 0.18666666666666668, 'top10': 0.41333333333333333, 'mrr': 0.18698004789035583, 'latency_ms': 322.685338666973}
+volume_0.3 {'top1': 0.2, 'top3': 0.36, 'top10': 0.58, 'mrr': 0.3187899882606796, 'latency_ms': 352.4700720002875}
+saved D:\Bob\TaiLieuHoc\SpokenLanguage\LyricsSearch\docs\test_evidence\audio_experiment.json
