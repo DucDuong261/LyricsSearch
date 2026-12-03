@@ -17,7 +17,6 @@ dataset/benchmarks/
 models/
 
 .coverage
-site/
 junit.xml
 coverage.xml
 .vercel/

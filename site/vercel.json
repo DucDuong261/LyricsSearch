@@ -1,0 +1,46 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "routes": [
+    {
+      "src": "/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "microphone=(self)"
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "https://uplifted-mountable-idealize.ngrok-free.dev/api/$1",
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "ngrok-skip-browser-warning"
+          },
+          "args": "1"
+        }
+      ]
+    },
+    {
+      "src": "/media/(.*)",
+      "dest": "https://uplifted-mountable-idealize.ngrok-free.dev/media/$1",
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "ngrok-skip-browser-warning"
+          },
+          "args": "1"
+        }
+      ]
+    }
+  ]
+}
