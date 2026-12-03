@@ -1,0 +1,14 @@
+...............................................                          [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.7-final-0 _______________
+
+Name                  Stmts   Miss  Cover
+-----------------------------------------
+audio_analysis.py       112     84    25%
+audio_preprocess.py     137     63    54%
+audio_utils.py           32      1    97%
+hybrid_engine.py        119     80    33%
+webapp\server.py        272    148    46%
+-----------------------------------------
+TOTAL                   672    376    44%
+47 passed in 36.43s

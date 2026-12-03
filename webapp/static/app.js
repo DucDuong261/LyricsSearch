@@ -405,17 +405,39 @@
       }
       this.mode = mode;
       this.active = true;
+      this.discard = false;
       this.chunks = [];
+      this.pcm = [];
       this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      // Context tạo sau await getUserMedia có thể bị "suspended" (mất user gesture) → không nhận mẫu nào.
+      if (this.ctx.state === "suspended") { try { await this.ctx.resume(); } catch {} }
       const src = this.ctx.createMediaStreamSource(this.stream);
       this.analyser = this.ctx.createAnalyser();
       this.analyser.fftSize = 256;
       this.analyser.smoothingTimeConstant = 0.75;
       src.connect(this.analyser);
-      this.mr = new MediaRecorder(this.stream);
-      this.mr.ondataavailable = (e) => e.data.size && this.chunks.push(e.data);
-      this.mr.onstop = () => this.finish();
-      this.mr.start();
+
+      // Thu PCM thô trực tiếp từ Web Audio — không phụ thuộc codec (webm/opus/mp4) nên không cần giải mã.
+      const bufSize = 4096;
+      const tap = this.ctx.createScriptProcessor(bufSize, 1, 1);
+      tap.onaudioprocess = (e) => { if (this.active) this.pcm.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
+      const mute = this.ctx.createGain();
+      mute.gain.value = 0;
+      src.connect(tap);
+      tap.connect(mute);
+      mute.connect(this.ctx.destination);
+      this.tap = tap;
+
+      // MediaRecorder chỉ để dự phòng khi nhánh PCM không thu được gì.
+      this.mr = null;
+      if (window.MediaRecorder) {
+        try {
+          this.mr = new MediaRecorder(this.stream);
+          this.mr.ondataavailable = (e) => e.data.size && this.chunks.push(e.data);
+          this.mr.onstop = () => this.finish();
+          this.mr.start(250);
+        } catch { this.mr = null; }
+      }
       this.t0 = performance.now();
 
       const orb = $("#orb");
@@ -450,22 +472,36 @@
       this.active = false;
       this.discard = discard;
       cancelAnimationFrame(this.raf);
-      this.mr.state !== "inactive" && this.mr.stop();
+      try { this.tap && (this.tap.onaudioprocess = null, this.tap.disconnect()); } catch {}
+      if (this.mr && this.mr.state !== "inactive") this.mr.stop();
+      else this.finish();
       this.stream.getTracks().forEach((t) => t.stop());
     },
     async finish() {
       const ctx = this.ctx;
       const mode = this.mode;
       if (this.discard) { ctx.close(); return; }
-      const blob = new Blob(this.chunks, { type: this.mr.mimeType || "audio/webm" });
       let wav, duration;
       try {
-        ({ wav, duration } = await toWav16k(blob, ctx));
-      } catch {
+        const total = this.pcm.reduce((n, a) => n + a.length, 0);
+        if (total > ctx.sampleRate * 0.2) {
+          const buf = ctx.createBuffer(1, total, ctx.sampleRate);
+          const ch = buf.getChannelData(0);
+          let o = 0;
+          for (const a of this.pcm) { ch.set(a, o); o += a.length; }
+          ({ wav, duration } = await bufferToWav16k(buf));
+        } else {
+          if (!this.chunks.length) throw new Error("empty");
+          const blob = new Blob(this.chunks, { type: this.mr?.mimeType || "audio/webm" });
+          ({ wav, duration } = await toWav16k(blob, ctx));
+        }
+      } catch (err) {
+        console.error("Recorder decode failed:", err);
         ctx.close();
-        setSlot(mode, alertHTML("Không giải mã được bản thu. Vui lòng thử lại."), audioState(mode));
+        setSlot(mode, alertHTML("Không thu được âm thanh từ micro. Kiểm tra micro đang chọn trong trình duyệt rồi thử lại, hoặc dùng tab “Tải file”."), audioState(mode));
         return;
       }
+      this.pcm = [];
       ctx.close();
       const s = audioState(mode);
       const stamp = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -493,7 +529,16 @@
   }
 
   async function toWav16k(blob, ctx) {
-    const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+    const ab = await blob.arrayBuffer();
+    // Safari cũ chỉ hỗ trợ dạng callback của decodeAudioData.
+    const buf = await new Promise((res, rej) => {
+      const p = ctx.decodeAudioData(ab, res, rej);
+      if (p && p.then) p.then(res, rej);
+    });
+    return bufferToWav16k(buf);
+  }
+
+  async function bufferToWav16k(buf) {
     const rate = 16000;
     const off = new OfflineAudioContext(1, Math.ceil(buf.duration * rate), rate);
     const src = off.createBufferSource();

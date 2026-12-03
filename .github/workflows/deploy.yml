@@ -1,0 +1,56 @@
+name: Deploy giao dien len Vercel
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  BACKEND_URL: ${{ vars.BACKEND_URL }}
+
+jobs:
+  deploy:
+    name: Build va deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Kiem tra cau hinh bi mat
+        id: guard
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "Thieu VERCEL_TOKEN / VERCEL_ORG_ID / VERCEL_PROJECT_ID: bo qua deploy."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Dung thu muc site tinh
+        if: steps.guard.outputs.skip != 'true'
+        run: python deploy/build_site.py --out site
+      - name: Cai Vercel CLI
+        if: steps.guard.outputs.skip != 'true'
+        run: npm install --global vercel@latest
+      - name: Deploy Preview (pull request)
+        if: steps.guard.outputs.skip != 'true' && github.event_name == 'pull_request'
+        working-directory: site
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: vercel deploy --yes --token "$VERCEL_TOKEN"
+      - name: Deploy Production (main)
+        if: steps.guard.outputs.skip != 'true' && github.event_name != 'pull_request'
+        working-directory: site
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: vercel deploy --prod --yes --token "$VERCEL_TOKEN"

@@ -1,0 +1,31 @@
+.......................F.....................F                           [100%]
+================================== FAILURES ===================================
+_______________________ test_pp09_denoise_improves_snr ________________________
+
+    def test_pp09_denoise_improves_snr():
+        from audio_preprocess import reduce_noise
+        clean = make_music(5.0)
+        rng = np.random.default_rng(1)
+        noisy = (clean + 0.05 * rng.standard_normal(len(clean))).astype(np.float32)
+        den = reduce_noise(noisy, SR)
+>       assert _snr_db(clean, den) > _snr_db(clean, noisy)
+E       assert np.float32(3.5111685) > np.float32(9.079205)
+E        +  where np.float32(3.5111685) = _snr_db(array([ 0.        ,  0.15732948,  0.2975836 , ..., -0.05442908,\n       -0.04034084, -0.02248267], shape=(80000,), dtype=float32), array([ 0.03717386,  0.10922193,  0.16450445, ..., -0.0075176 ,\n       -0.0025414 , -0.03866795], shape=(80000,), dtype=float32))
+E        +  and   np.float32(9.079205) = _snr_db(array([ 0.        ,  0.15732948,  0.2975836 , ..., -0.05442908,\n       -0.04034084, -0.02248267], shape=(80000,), dtype=float32), array([ 0.01727921,  0.19841039,  0.31410545, ..., -0.03841655,\n       -0.01814616, -0.16708839], shape=(80000,), dtype=float32))
+
+tests\test_audio_preprocess.py:75: AssertionError
+____________________ test_cf05_requirements_cover_imports _____________________
+
+    def test_cf05_requirements_cover_imports():
+        """Moi thu vien ben thu ba duoc import boi module cua he thong phai co trong requirements.txt."""
+        req = (ROOT / "requirements.txt").read_text(encoding="utf-8", errors="ignore").lower().replace("_", "-")
+        for mod in ("noisereduce", "librosa", "soundfile", "laion-clap", "faiss", "starlette"):
+>           assert mod in req, f"{mod} thieu trong requirements.txt"
+E           AssertionError: starlette thieu trong requirements.txt
+E           assert 'starlette' in '# core database & env\npymongo>=4.6.0\npython-dotenv>=1.0.0\nrequests>=2.31.0\n\n# audio & scraping\nytmusicapi>=1.7....df n-gram ký tự\n\n# vector db\nqdrant-client>=1.8.0\n\n# web ui\nstreamlit>=1.32.0\naudio-recorder-streamlit>=0.0.8\n'
+
+tests\test_fusion_config.py:82: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_audio_preprocess.py::test_pp09_denoise_improves_snr - asser...
+FAILED tests/test_fusion_config.py::test_cf05_requirements_cover_imports - As...
+2 failed, 44 passed in 23.47s

@@ -51,7 +51,7 @@ flowchart TD
 ```
 
 - **Audio Speech-to-Text**: `openai/whisper-small` (language=vi, GPU qua CUDA FP16).
-- **Audio Embedding**: `laion/larger_clap_music_and_speech` (512 chiều, Cosine Similarity).
+- **Audio Embedding**: `laion-clap` HTSAT-tiny, checkpoint 630k-audioset (512 chiều, Cosine Similarity).
 - **Text Embedding**: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384 chiều, Cosine).
 - **Audio Vector Search**: `Qdrant` (Cosine Distance, Docker container).
 - **Lyrics Vector Search**: `FAISS` (IndexFlatIP, Sliding Window 1-3 câu).
@@ -62,6 +62,19 @@ flowchart TD
 ---
 
 ## 🚀 Hướng dẫn cài đặt & Khởi chạy
+
+### Chạy bằng Docker Compose (API + MongoDB + Qdrant, torch CPU)
+```bash
+docker compose up -d --build
+docker compose --profile seed run --rm seed   # lần đầu: nạp Mongo từ dataset_processed.json + dựng chỉ mục audio
+# API + giao diện: http://localhost:8000
+```
+Đưa ra Internet bằng tên miền cố định (ngrok, chạy trong Docker; cần `.env` từ `.env.example`):
+```bash
+docker compose --profile tunnel up -d
+python deploy/build_site.py --out site --backend-url https://<ten-mien>.ngrok-free.dev --proxy-header ngrok-skip-browser-warning=1
+cd site && vercel deploy --prod      # chỉ cần làm một lần khi tên miền không đổi
+```
 
 ### 1. Khởi chạy MongoDB (Docker)
 ```bash

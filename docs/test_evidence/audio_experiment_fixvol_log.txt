@@ -1,0 +1,37 @@
+D:\Bob\TaiLieuHoc\SpokenLanguage\LyricsSearch\venv\Lib\site-packages\torch\functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\native\TensorShape.cpp:4223.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Đang tải mô hình CLAP Audio Encoder...
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights:  14%|█▎        | 27/197 [00:00<00:00, 266.42it/s]Loading weights:  27%|██▋       | 54/197 [00:00<00:00, 212.62it/s]Loading weights:  39%|███▊      | 76/197 [00:00<00:00, 212.58it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 551.80it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+✅ CLAP Audio Encoder đã sẵn sàng!
+index 0/300
+index 20/300
+index 40/300
+index 60/300
+index 80/300
+index 100/300
+index 120/300
+index 140/300
+index 160/300
+index 180/300
+index 200/300
+index 220/300
+index 240/300
+index 260/300
+index 280/300
+clean {'top1': 0.29333333333333333, 'top3': 0.49333333333333335, 'top10': 0.6266666666666667, 'mrr': 0.4173792635744651, 'latency_ms': 369.03268399939407}
+volume_0.3 {'top1': 0.29333333333333333, 'top3': 0.49333333333333335, 'top10': 0.6266666666666667, 'mrr': 0.41585912497587085, 'latency_ms': 407.5488853328473}
+saved D:\Bob\TaiLieuHoc\SpokenLanguage\LyricsSearch\docs\test_evidence\audio_experiment_fixvol.json

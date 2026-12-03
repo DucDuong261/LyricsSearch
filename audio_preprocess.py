@@ -21,7 +21,17 @@ import noisereduce as nr
 # ==========================================
 # 1. KHỬ NHIỄU (NOISE REDUCTION)
 # ==========================================
-def reduce_noise(y, sr=16000, prop_decrease=0.8):
+def estimate_snr_db(y, frame_length=2048, hop_length=512):
+    """Ước lượng SNR (dB): công suất trung bình / công suất nền (phân vị 10% của RMS khung)."""
+    rms = librosa.feature.rms(y=y, frame_length=frame_length, hop_length=hop_length)[0]
+    floor = float(np.percentile(rms, 10)) ** 2
+    power = float(np.mean(rms ** 2))
+    if power <= 0:
+        return 0.0
+    return 10.0 * np.log10(power / max(floor, 1e-12))
+
+
+def reduce_noise(y, sr=16000, prop_decrease=0.5, min_snr_db=4.5):
     """
     Khử nhiễu nền bằng phương pháp Spectral Gating.
 
@@ -40,6 +50,11 @@ def reduce_noise(y, sr=16000, prop_decrease=0.8):
     Returns:
         Tín hiệu đã khử nhiễu (numpy array)
     """
+    # Vá lỗi DEF-03: spectral gating làm giảm SNR của nhạc khi tín hiệu đã sạch
+    # (profile nhiễu ước lượng từ chính tín hiệu nên cổng phổ cắt cả đuôi nốt nhạc).
+    # Chỉ khử nhiễu khi SNR ước lượng thấp hơn ngưỡng min_snr_db.
+    if estimate_snr_db(y) > min_snr_db:
+        return y
     y_denoised = nr.reduce_noise(
         y=y,
         sr=sr,

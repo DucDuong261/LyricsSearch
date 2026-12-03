@@ -1,0 +1,21 @@
+
+=================================== ERRORS ====================================
+________________ ERROR collecting tests/test_fusion_config.py _________________
+ImportError while importing test module 'D:\Bob\TaiLieuHoc\SpokenLanguage\LyricsSearch\tests\test_fusion_config.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\Thich Minh Duc\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_fusion_config.py:8: in <module>
+    from hybrid_engine import _fuse
+hybrid_engine.py:20: in <module>
+    from audio_encoder import search_by_audio_array, MIN_AUDIO_DURATION
+audio_encoder.py:21: in <module>
+    import laion_clap
+E   ModuleNotFoundError: No module named 'laion_clap'
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_audio_encoder.py:5: could not import 'laion_clap': No module named 'laion_clap'
+ERROR tests/test_fusion_config.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 skipped, 1 error in 5.23s

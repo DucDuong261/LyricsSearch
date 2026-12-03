@@ -1,0 +1,48 @@
+# Backend day du: API (Whisper + CLAP + FAISS) + MongoDB (metadata) + Qdrant (vector audio).
+#   docker compose up -d --build
+#   docker compose --profile seed run --rm seed     # chi chay lan dau: nap Mongo + dung index audio
+# API: http://localhost:8000   (kiem tra: /api/status)
+x-app-env: &app-env
+  MONGO_URI: mongodb://mongo:27017/
+  QDRANT_HOST: qdrant
+  QDRANT_PORT: "6333"
+x-app-volumes: &app-volumes
+  - ./dataset:/home/user/app/dataset      # snippets + dataset_processed.json
+
+services:
+  mongo:
+    image: mongo:7.0
+    restart: unless-stopped
+    volumes: [mongo_data:/data/db]
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    volumes: [qdrant_data:/qdrant/storage]
+  api:
+    build: .
+    image: ${DOCKER_IMAGE:-lyricssearch-api:latest}
+    restart: unless-stopped
+    depends_on: [mongo, qdrant]
+    environment: *app-env
+    volumes: *app-volumes
+    ports: ["8000:8000"]
+  seed:
+    image: ${DOCKER_IMAGE:-lyricssearch-api:latest}
+    profiles: [seed]
+    depends_on: [mongo, qdrant]
+    environment: *app-env
+    volumes: *app-volumes
+    command: ["sh", "-c", "python pipeline/import_mongo.py && python pipeline/build_audio_index.py"]
+  # Tunnel co dinh (tuy chon): docker compose --profile tunnel up -d
+  # Can .env co NGROK_AUTHTOKEN va NGROK_DOMAIN (ten mien tinh mien phi cua tai khoan ngrok)
+  ngrok:
+    image: ngrok/ngrok:latest
+    profiles: [tunnel]
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
+    command: ["http", "--url=${NGROK_DOMAIN:-}", "api:8000"]
+volumes:
+  mongo_data:
+  qdrant_data:

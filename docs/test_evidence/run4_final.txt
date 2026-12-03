@@ -1,0 +1,99 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Bob\TaiLieuHoc\SpokenLanguage\LyricsSearch\venv\Scripts\python.exe
+rootdir: D:\Bob\TaiLieuHoc\SpokenLanguage\LyricsSearch
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, cov-7.1.0
+collecting ... collected 76 items
+
+tests/test_api.py::test_api01_status_endpoint PASSED                     [  1%]
+tests/test_api.py::test_api02_not_ready_returns_503 PASSED               [  2%]
+tests/test_api.py::test_api03_short_text_query_rejected PASSED           [  3%]
+tests/test_api.py::test_api04_text_search_ok PASSED                      [  5%]
+tests/test_api.py::test_api05_below_threshold_returns_error_message PASSED [  6%]
+tests/test_api.py::test_api06_invalid_audio_mode_404 PASSED              [  7%]
+tests/test_api.py::test_api07_missing_audio_field_400 PASSED             [  9%]
+tests/test_api.py::test_api08_corrupt_audio_reports_error_not_500 PASSED [ 10%]
+tests/test_api.py::test_api09_too_short_audio_message PASSED             [ 11%]
+tests/test_api.py::test_api10_upload_temp_file_removed PASSED            [ 13%]
+tests/test_audio_analysis.py::test_an01_feature_shapes PASSED            [ 14%]
+tests/test_audio_analysis.py::test_an02_duration_and_sr PASSED           [ 15%]
+tests/test_audio_analysis.py::test_an03_value_ranges PASSED              [ 17%]
+tests/test_audio_analysis.py::test_an04_summary_keys PASSED              [ 18%]
+tests/test_audio_analysis.py::test_an05_pure_tone_centroid_near_frequency PASSED [ 19%]
+tests/test_audio_encoder.py::test_en01_validate_duration_short PASSED    [ 21%]
+tests/test_audio_encoder.py::test_en02_validate_duration_ok PASSED       [ 22%]
+tests/test_audio_encoder.py::test_en03_validate_duration_missing_file PASSED [ 23%]
+tests/test_audio_encoder.py::test_en04_search_skips_when_qdrant_down PASSED [ 25%]
+tests/test_audio_encoder.py::test_en05_qdrant_unreachable_marks_down PASSED [ 26%]
+tests/test_audio_encoder.py::test_en06_embedding_shape_and_unit_scale PASSED [ 27%]
+tests/test_audio_encoder.py::test_en07_same_clip_embeds_identically PASSED [ 28%]
+tests/test_audio_encoder.py::test_en08_embedding_invariant_to_loudness PASSED [ 30%]
+tests/test_audio_encoder.py::test_en09_self_retrieval_top1_on_real_snippets PASSED [ 31%]
+tests/test_audio_preprocess.py::test_pp01_module_imports PASSED          [ 32%]
+tests/test_audio_preprocess.py::test_pp02_normalize_hits_target_rms PASSED [ 34%]
+tests/test_audio_preprocess.py::test_pp03_normalize_clips_to_unit_range PASSED [ 35%]
+tests/test_audio_preprocess.py::test_pp04_normalize_silence PASSED       [ 36%]
+tests/test_audio_preprocess.py::test_pp05_vad_finds_segment_between_silences PASSED [ 38%]
+tests/test_audio_preprocess.py::test_pp06_vad_all_silence_returns_empty PASSED [ 39%]
+tests/test_audio_preprocess.py::test_pp07_vad_drops_too_short_segments PASSED [ 40%]
+tests/test_audio_preprocess.py::test_pp08_extract_voice_only_shortens_signal PASSED [ 42%]
+tests/test_audio_preprocess.py::test_pp09_denoise_never_degrades_clean_signal PASSED [ 43%]
+tests/test_audio_preprocess.py::test_pp11_denoise_improves_noisy_signal PASSED [ 44%]
+tests/test_audio_preprocess.py::test_pp10_preprocess_pipeline_info PASSED [ 46%]
+tests/test_audio_utils.py::test_au01_load_resamples_to_16k_mono PASSED   [ 47%]
+tests/test_audio_utils.py::test_au02_load_missing_file_raises PASSED     [ 48%]
+tests/test_audio_utils.py::test_au03_best_window_keeps_short_signal PASSED [ 50%]
+tests/test_audio_utils.py::test_au04_best_window_length_exact PASSED     [ 51%]
+tests/test_audio_utils.py::test_au05_best_window_selects_loud_region PASSED [ 52%]
+tests/test_audio_utils.py::test_au06_best_window_non_multiple_of_hop PASSED [ 53%]
+tests/test_audio_utils.py::test_au07_peak_normalize_target PASSED        [ 55%]
+tests/test_audio_utils.py::test_au08_peak_normalize_silence_unchanged PASSED [ 56%]
+tests/test_audio_utils.py::test_au09_peak_normalize_empty PASSED         [ 57%]
+tests/test_deploy.py::test_dp01_site_contains_static_files PASSED        [ 59%]
+tests/test_deploy.py::test_dp02_rewrites_point_to_backend PASSED         [ 60%]
+tests/test_deploy.py::test_dp03_no_backend_url_warns_and_has_no_rewrites PASSED [ 61%]
+tests/test_deploy.py::test_dp04_microphone_permitted_by_policy PASSED    [ 63%]
+tests/test_deploy.py::test_dp05_workflows_exist_and_reference_tests PASSED [ 64%]
+tests/test_fusion_config.py::test_fu01_both_branches_formula PASSED      [ 65%]
+tests/test_fusion_config.py::test_fu02_lyrics_only_penalty PASSED        [ 67%]
+tests/test_fusion_config.py::test_fu03_audio_only_penalty PASSED         [ 68%]
+tests/test_fusion_config.py::test_fu04_score_clipped_to_unit PASSED      [ 69%]
+tests/test_fusion_config.py::test_fu05_ranking_descending PASSED         [ 71%]
+tests/test_fusion_config.py::test_fu06_agreement_beats_single_branch PASSED [ 72%]
+tests/test_fusion_config.py::test_fu07_no_valid_lyrics_uses_audio_only_weights PASSED [ 73%]
+tests/test_fusion_config.py::test_cf01_hybrid_weights_sum_to_one PASSED  [ 75%]
+tests/test_fusion_config.py::test_cf02_retriever_weights_sum_to_one PASSED [ 76%]
+tests/test_fusion_config.py::test_cf03_min_less_than_max_query PASSED    [ 77%]
+tests/test_fusion_config.py::test_cf04_clap_model_name_matches_loaded_checkpoint PASSED [ 78%]
+tests/test_fusion_config.py::test_cf05_requirements_cover_imports PASSED [ 80%]
+tests/test_server_utils.py::test_sv01_resolve_path_relative_becomes_absolute PASSED [ 81%]
+tests/test_server_utils.py::test_sv02_resolve_path_backslash_normalised PASSED [ 82%]
+tests/test_server_utils.py::test_sv03_resolve_path_invalid_returns_empty[] PASSED [ 84%]
+tests/test_server_utils.py::test_sv03_resolve_path_invalid_returns_empty[   ] PASSED [ 85%]
+tests/test_server_utils.py::test_sv03_resolve_path_invalid_returns_empty[None] PASSED [ 86%]
+tests/test_server_utils.py::test_sv03_resolve_path_invalid_returns_empty[123] PASSED [ 88%]
+tests/test_server_utils.py::test_sv04_audio_url_outside_dataset_is_none PASSED [ 89%]
+tests/test_server_utils.py::test_sv05_audio_url_missing_file_is_none PASSED [ 90%]
+tests/test_server_utils.py::test_sv06_serialize_converts_numpy_and_drops_paths PASSED [ 92%]
+tests/test_server_utils.py::test_sv07_lyrics_payload_keeps_close_runner_up_only PASSED [ 93%]
+tests/test_server_utils.py::test_sv08_lyrics_payload_empty_results_message PASSED [ 94%]
+tests/test_server_utils.py::test_sv09_clean_removes_warning_emoji PASSED [ 96%]
+tests/test_server_utils.py::test_as01_collapse_repeats_trims_hallucination PASSED [ 97%]
+tests/test_server_utils.py::test_as02_collapse_repeats_keeps_normal_text PASSED [ 98%]
+tests/test_server_utils.py::test_as03_collapse_repeats_short_and_empty PASSED [100%]
+
+- generated xml file: D:\Bob\TaiLieuHoc\SpokenLanguage\LyricsSearch\docs\test_evidence\junit_final.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.7-final-0 _______________
+
+Name                  Stmts   Miss  Cover
+-----------------------------------------
+audio_analysis.py       112     84    25%
+audio_preprocess.py     137     63    54%
+audio_utils.py           32      1    97%
+hybrid_engine.py        119     81    32%
+webapp\server.py        272    134    51%
+-----------------------------------------
+TOTAL                   672    363    46%
+============================= 76 passed in 43.56s =============================
