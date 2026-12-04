@@ -44,6 +44,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from webapp import auth  # noqa: E402
 from config import (  # noqa: E402
     get_tracks_collection, DATASET_DIR,
     FAISS_INDEX_PATH, ID_MAPPING_PATH,
@@ -106,6 +107,7 @@ def _load_lyrics_index():
 
 @asynccontextmanager
 async def lifespan(app):
+    auth.bootstrap_admin()
     threading.Thread(target=_load_all_systems, daemon=True).start()
     yield
 
@@ -307,7 +309,9 @@ async def index_page(request):
 
 
 async def status(request):
-    return JSONResponse({**_state, "min_duration": MIN_AUDIO_DURATION})
+    """Trạng thái tối thiểu cho mọi người (đèn "AI sẵn sàng"); chi tiết ở /api/admin/system."""
+    keys = ("ready", "stage", "error")
+    return JSONResponse({**{k: _state.get(k) for k in keys}, "min_duration": MIN_AUDIO_DURATION})
 
 
 async def search_text(request):
@@ -347,6 +351,7 @@ async def search_audio(request):
     return JSONResponse(await run_in_threadpool(work))
 
 
+@auth.require(auth.P_AGENT)
 async def run_agent(request):
     body = await request.json()
     limit = max(3, min(50, int(body.get("limit") or 10)))
@@ -423,6 +428,7 @@ async def analyze(request):
     return JSONResponse(await run_in_threadpool(work))
 
 
+@auth.require(auth.P_STATS)
 async def wer_stats(request):
     path = DATASET_DIR / "wer_evaluation_results.json"
     if not path.exists():
@@ -435,6 +441,108 @@ async def wer_stats(request):
     })
 
 
+# ==========================================
+# 5. TÀI KHOẢN & PHÂN QUYỀN
+# ==========================================
+def _client_ip(request):
+    fwd = request.headers.get("x-forwarded-for")
+    return fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "?")
+
+
+async def _json_body(request):
+    try:
+        body = await request.json()
+    except Exception:
+        return {}
+    return body if isinstance(body, dict) else {}
+
+
+def _me_payload(user):
+    return {"user": auth.UserStore.public(user),
+            "permissions": sorted(auth.permissions_for(user)),
+            "registration_open": os.getenv("ALLOW_REGISTRATION", "1") != "0"}
+
+
+async def auth_me(request):
+    return JSONResponse(_me_payload(auth.current_user(request)))
+
+
+async def auth_login(request):
+    body = await _json_body(request)
+    username = str(body.get("username") or "").strip()
+    password = str(body.get("password") or "")
+    ip = _client_ip(request)
+    wait = auth.throttle().retry_after(ip, username)
+    if wait:
+        return JSONResponse({"error": f"Sai mật khẩu quá nhiều lần. Thử lại sau {wait} giây."},
+                            status_code=429, headers={"Retry-After": str(wait)})
+    user = await run_in_threadpool(auth.store().authenticate, username, password)
+    if user is None:
+        auth.throttle().fail(ip, username)
+        return JSONResponse({"error": "Tên đăng nhập hoặc mật khẩu không đúng."}, status_code=401)
+    auth.throttle().reset(ip, username)
+    resp = JSONResponse(_me_payload(user))
+    auth.set_session_cookie(resp, request, user)
+    return resp
+
+
+async def auth_register(request):
+    if os.getenv("ALLOW_REGISTRATION", "1") == "0":
+        return JSONResponse({"error": "Hệ thống đang tạm khóa đăng ký tài khoản mới."}, status_code=403)
+    body = await _json_body(request)
+    try:
+        # Vai trò luôn là "user": client không thể tự đăng ký làm admin
+        user = await run_in_threadpool(auth.store().create, str(body.get("username") or "").strip(),
+                                       str(body.get("password") or ""), "user")
+    except auth.AuthError as e:
+        return JSONResponse({"error": str(e)}, status_code=e.status)
+    resp = JSONResponse(_me_payload(user), status_code=201)
+    auth.set_session_cookie(resp, request, user)
+    return resp
+
+
+async def auth_logout(request):
+    resp = JSONResponse({"ok": True})
+    auth.clear_session_cookie(resp)
+    return resp
+
+
+@auth.require(auth.P_USERS)
+async def admin_users(request):
+    return JSONResponse({"users": auth.store().list(), "me": auth.current_user(request)["id"]})
+
+
+@auth.require(auth.P_USERS)
+async def admin_user_detail(request):
+    actor = auth.current_user(request)
+    user_id = request.path_params["user_id"]
+    try:
+        if request.method == "DELETE":
+            auth.store().delete(actor, user_id)
+            return JSONResponse({"ok": True})
+        body = await _json_body(request)
+        user = auth.store().set_role(actor, user_id, body.get("role"))
+    except auth.AuthError as e:
+        return JSONResponse({"error": str(e)}, status_code=e.status)
+    return JSONResponse({"user": auth.UserStore.public(user)})
+
+
+@auth.require(auth.P_SYSTEM)
+async def admin_system(request):
+    def work():
+        info = {**_state, "min_duration": MIN_AUDIO_DURATION}
+        users = auth.store().list()
+        info["accounts"] = {"total": len(users), "admins": sum(u["role"] == "admin" for u in users)}
+        try:
+            info["tracks"] = get_tracks_collection().count_documents({})
+        except Exception as e:  # MongoDB chưa chạy
+            info["tracks_error"] = str(e)
+        if "mapping" in _models:
+            info["lyrics_vectors"] = len(_models["mapping"])
+        return info
+    return JSONResponse(await run_in_threadpool(work))
+
+
 app = Starlette(
     routes=[
         Route("/", index_page),
@@ -445,6 +553,13 @@ app = Starlette(
         Route("/api/tracks", list_tracks),
         Route("/api/analyze", analyze, methods=["POST"]),
         Route("/api/wer", wer_stats),
+        Route("/api/auth/me", auth_me),
+        Route("/api/auth/login", auth_login, methods=["POST"]),
+        Route("/api/auth/register", auth_register, methods=["POST"]),
+        Route("/api/auth/logout", auth_logout, methods=["POST"]),
+        Route("/api/admin/users", admin_users),
+        Route("/api/admin/users/{user_id:int}", admin_user_detail, methods=["PATCH", "DELETE"]),
+        Route("/api/admin/system", admin_system),
         Mount("/media", app=StaticFiles(directory=str(DATASET_DIR)), name="media"),
         Mount("/static", app=StaticFiles(directory=str(STATIC_DIR)), name="static"),
     ],
