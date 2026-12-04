@@ -125,7 +125,9 @@ def test_auth12_tampered_cookie_is_rejected(env):
     c = client_as(srv, "boss", "boss-password")
     token = c.cookies.get("mm_session")
     body, sig = token.split(".")
-    c.cookies.set("mm_session", body + "." + sig[:-2] + ("AA" if sig[-2:] != "AA" else "BB"))
+    bad = body + "." + sig[:-2] + ("AA" if sig[-2:] != "AA" else "BB")
+    c.cookies.clear()  # httpx >= 0.28 giu ca cookie cu (domain testserver.local); chi gui cookie bi sua
+    c.cookies.set("mm_session", bad)
     assert c.get("/api/auth/me").json()["user"] is None
 
 
