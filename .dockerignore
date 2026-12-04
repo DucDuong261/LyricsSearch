@@ -12,3 +12,6 @@ experiments/
 # Du lieu lon: gan vao container bang volume (xem docker-compose.yml), khong dong vao image
 dataset/
 .env
+
+# Tai khoan & khoa ky phien cuc bo — khong dua vao image
+data/

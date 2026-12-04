@@ -14,6 +14,8 @@ RUN pip install torch torchaudio --index-url https://download.pytorch.org/whl/cp
 # laion_clap import torchvision (khong co trong requirements.txt); ban CPU cung phien ban voi torch
 RUN pip install torchvision --index-url https://download.pytorch.org/whl/cpu
 COPY --chown=user . .
+# Thu muc tai khoan (users.db): tao san de volume auth_data thuoc user 1000 va ghi duoc
+RUN mkdir -p /home/user/app/data
 EXPOSE 8000
 HEALTHCHECK --start-period=120s CMD python -c "import os,urllib.request;urllib.request.urlopen('http://127.0.0.1:%s/api/status'%os.environ.get('PORT','8000'))" || exit 1
 CMD ["sh", "-c", "uvicorn webapp.server:app --host 0.0.0.0 --port ${PORT}"]

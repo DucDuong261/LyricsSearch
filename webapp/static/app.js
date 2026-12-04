@@ -22,6 +22,12 @@
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
     volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+    login: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/>',
+    logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+    trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
     file: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><circle cx="10" cy="16" r="2"/><path d="M12 16V11l3 1"/>',
   };
   const FILLED = {
@@ -81,7 +87,9 @@
   };
 
   async function api(url, opts = {}) {
-    const res = await fetch(url, opts);
+    const res = await fetch(url, { credentials: "same-origin", ...opts });
+    // Phiên hết hạn / bị thu hồi quyền khi đang ở trang quản trị → nạp lại quyền và điều hướng
+    if ((res.status === 401 || res.status === 403) && !url.startsWith("/api/auth/")) refreshMe();
     let data;
     try { data = await res.json(); } catch { data = { error: `Lỗi máy chủ (${res.status})` }; }
     if (!res.ok && !data.error) data.error = `Lỗi máy chủ (${res.status})`;
@@ -108,23 +116,35 @@
       desc: "Gõ một đoạn lời bất kỳ — không cần chính xác từng chữ. Hệ thống so khớp theo ngữ nghĩa nên vẫn tìm được khi bạn nhớ sai vài từ.",
       kind: "text",
     },
-    agent: {
-      group: "Kho nhạc", label: "Thu thập nhạc mới", short: "AI Data Agent", icon: "download", tint: "#1a9a63",
-      eyebrow: "AI Data Agent", title: "Thu thập nhạc mới",
-      desc: "Agent tự quét YouTube Music (BXH, xu hướng hoặc ca sĩ / chủ đề bạn chọn), lọc nhạc Việt, tải 30 giây âm thanh, đồng bộ lời hát (LRCLIB) và cập nhật vector Qdrant + FAISS.",
-      kind: "agent",
-    },
     analysis: {
-      group: "Phòng lab", label: "Phân tích tín hiệu", short: "Spectrogram, MFCC, Chroma", icon: "activity", tint: "#15805a",
+      group: "Phân tích", label: "Phân tích tín hiệu", short: "Spectrogram, MFCC, Chroma", icon: "activity", tint: "#15805a",
       eyebrow: "Signal Lab", title: "Phân tích tín hiệu âm thanh",
       desc: "Trực quan hóa 7 đặc trưng số của một bản thu: dạng sóng, Mel-spectrogram, MFCC, Chromagram, năng lượng RMS, trọng tâm phổ và ZCR.",
       kind: "analysis",
     },
+    agent: {
+      group: "Quản trị", perm: "agent.run", label: "Thu thập nhạc mới", short: "AI Data Agent", icon: "download", tint: "#1a9a63",
+      eyebrow: "AI Data Agent", title: "Thu thập nhạc mới",
+      desc: "Agent tự quét YouTube Music (BXH, xu hướng hoặc ca sĩ / chủ đề bạn chọn), lọc nhạc Việt, tải 30 giây âm thanh, đồng bộ lời hát (LRCLIB) và cập nhật vector Qdrant + FAISS.",
+      kind: "agent",
+    },
     wer: {
-      group: "Phòng lab", label: "Đánh giá WER/CER", short: "Chất lượng Whisper", icon: "chart", tint: "#4f8a1d",
+      group: "Quản trị", perm: "stats.view", label: "Đánh giá WER/CER", short: "Chất lượng Whisper", icon: "chart", tint: "#4f8a1d",
       eyebrow: "Evaluation", title: "Đánh giá WER / CER",
       desc: "Chất lượng nhận diện giọng nói của Whisper trên toàn bộ dataset: tỉ lệ lỗi từ (WER), lỗi ký tự (CER) và phân tích loại lỗi.",
       kind: "wer",
+    },
+    users: {
+      group: "Quản trị", perm: "users.manage", label: "Tài khoản & hệ thống", short: "Phân quyền, trạng thái", icon: "users", tint: "#3d8b6a",
+      eyebrow: "Admin", title: "Tài khoản & hệ thống",
+      desc: "Cấp hoặc thu hồi quyền quản trị cho từng tài khoản và theo dõi trạng thái các thành phần AI. Tài khoản chưa được cấp quyền là người dùng thường: chỉ nhận diện bài hát và phân tích tín hiệu.",
+      kind: "users",
+    },
+    login: {
+      hidden: true, label: "Đăng nhập", icon: "login", tint: "#1ed760",
+      eyebrow: "Tài khoản", title: "Đăng nhập",
+      desc: "Không cần tài khoản để nhận diện bài hát. Đăng nhập khi bạn là quản trị viên, hoặc tạo tài khoản mới (mặc định là người dùng thường).",
+      kind: "login",
     },
   };
   const DEFAULT_ROUTE = "hybrid";
@@ -139,7 +159,13 @@
     agent: { limit: 10, source: "all", query: "", html: "" },
     analysis: { q: "", tracks: null, html: "" },
     wer: null,
+    me: { user: null, permissions: ["search", "analyze"], registration_open: true },
+    next: null,         // trang quản trị người dùng định vào trước khi bị yêu cầu đăng nhập
+    login: { tab: "login" },
+    users: { html: "" },
   };
+  const can = (perm) => !perm || state.me.permissions.includes(perm);
+  const visible = (key) => !ROUTES[key].hidden && can(ROUTES[key].perm);
   const audioState = (mode) => (state.audio[mode] ||= { tab: "mic", phase: "idle", take: null, html: "" });
 
   const view = $("#view");
@@ -149,6 +175,7 @@
   function renderNav() {
     let html = "", group = null;
     for (const [key, r] of Object.entries(ROUTES)) {
+      if (!visible(key)) continue;
       if (r.group !== group) {
         group = r.group;
         html += `<div class="nav-group">${esc(group)}</div>`;
@@ -176,11 +203,19 @@
   // ---------------- Router ----------------
   function currentRoute() {
     const key = location.hash.replace(/^#\/?/, "");
-    return ROUTES[key] ? key : DEFAULT_ROUTE;
+    if (!ROUTES[key]) return DEFAULT_ROUTE;
+    if (!can(ROUTES[key].perm)) {
+      // Chưa đăng nhập → mời đăng nhập rồi quay lại; đã đăng nhập nhưng thiếu quyền → về trang chủ
+      if (!state.me.user) { state.next = key; return "login"; }
+      return DEFAULT_ROUTE;
+    }
+    if (key === "login" && state.me.user) return DEFAULT_ROUTE;
+    return key;
   }
-  function navigate() {
+  function navigate(force = false) {
     const route = currentRoute();
-    if (route === state.route) return;
+    if (location.hash !== `#/${route}`) history.replaceState(null, "", `#/${route}`);
+    if (route === state.route && !force) return;
     if (recorder.active) recorder.stop(true);
     morph(() => {
       state.route = route;
@@ -207,9 +242,9 @@
 
   function renderView(route) {
     const r = ROUTES[route];
-    const body = { audio: audioViewHTML, text: textViewHTML, agent: agentViewHTML, analysis: analysisViewHTML, wer: werViewHTML }[r.kind](route);
+    const body = { audio: audioViewHTML, text: textViewHTML, agent: agentViewHTML, analysis: analysisViewHTML, wer: werViewHTML, users: usersViewHTML, login: loginViewHTML }[r.kind](route);
     view.innerHTML = heroHTML(r) + `<div class="content">${body}</div>`;
-    ({ audio: bindAudioView, text: bindTextView, agent: bindAgentView, analysis: bindAnalysisView, wer: bindWerView })[r.kind](route);
+    ({ audio: bindAudioView, text: bindTextView, agent: bindAgentView, analysis: bindAnalysisView, wer: bindWerView, users: bindUsersView, login: bindLoginView })[r.kind](route);
   }
 
   // =========================================================
@@ -1058,6 +1093,177 @@
   })();
 
   // =========================================================
+  // TÀI KHOẢN: đăng nhập / đăng ký / phân quyền
+  // =========================================================
+  const ROLE_LABEL = { admin: "Quản trị viên", user: "Người dùng" };
+
+  function renderAccount() {
+    const box = $("#account"), u = state.me.user;
+    box.innerHTML = u
+      ? `<div class="account-card">
+          <button class="avatar" id="account-toggle" aria-expanded="false" aria-controls="account-pop" title="${esc(u.username)} · ${ROLE_LABEL[u.role]}" aria-label="Tài khoản ${esc(u.username)}">${esc(initialsOf(u.username))}</button>
+          <div class="account-pop" id="account-pop">
+            <span class="account-meta"><b>${esc(u.username)}</b><small class="role role-${u.role}">${u.role === "admin" ? icon("shield") : ""}${ROLE_LABEL[u.role]}</small></span>
+            <button class="btn-icon" id="logout" aria-label="Đăng xuất" title="Đăng xuất">${icon("logout")}</button>
+          </div>
+        </div>`
+      : `<a class="btn btn-ghost btn-block" href="#/login" aria-label="Đăng nhập" title="Đăng nhập">${icon("login")}<span class="btn-text">Đăng nhập</span></a>`;
+    // Trên mobile, avatar mở popover chứa tên tài khoản + nút đăng xuất
+    $("#account-toggle")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = box.classList.toggle("open");
+      e.currentTarget.setAttribute("aria-expanded", open);
+    });
+    $("#logout")?.addEventListener("click", async () => {
+      box.classList.remove("open");
+      await api("/api/auth/logout", { method: "POST" }).catch(() => {});
+      if (ROUTES[state.route]?.perm) history.replaceState(null, "", `#/${DEFAULT_ROUTE}`);
+      applyMe({ user: null, permissions: ["search", "analyze"], registration_open: state.me.registration_open });
+    });
+  }
+
+  /** Cập nhật quyền → vẽ lại menu, hộp tài khoản và trang hiện tại (nếu quyền đổi). */
+  function applyMe(me) {
+    const key = (m) => JSON.stringify([m.user?.id, m.user?.role, m.permissions]);
+    const changed = key(me) !== key(state.me);
+    state.me = me;
+    renderAccount();
+    if (!changed) return;
+    renderNav();
+    if (!me.user) { state.users.html = ""; state.agent.html = ""; state.wer = null; }
+    if (state.route) navigate(true);
+  }
+
+  let mePending = null;
+  function refreshMe() {
+    mePending ||= api("/api/auth/me").then((me) => { if (me.permissions) applyMe(me); })
+      .catch(() => {}).finally(() => { mePending = null; });
+    return mePending;
+  }
+
+  function loginViewHTML() {
+    const t = state.login.tab, open = state.me.registration_open;
+    return `<section class="card auth-card">
+      ${open ? `<div class="segmented" role="tablist" aria-label="Đăng nhập hoặc đăng ký" style="--seg-count:2;--seg-index:${t === "login" ? 0 : 1}">
+        <button type="button" role="tab" aria-selected="${t === "login"}" data-auth-tab="login">${icon("login")}Đăng nhập</button>
+        <button type="button" role="tab" aria-selected="${t === "register"}" data-auth-tab="register">${icon("user")}Tạo tài khoản</button>
+      </div>` : ""}
+      <form id="auth-form" class="auth-form" novalidate>
+        <div>
+          <label class="field-label" for="auth-user">Tên đăng nhập</label>
+          <input class="input" id="auth-user" name="username" autocomplete="username" required minlength="3" maxlength="32" autocapitalize="off" spellcheck="false">
+        </div>
+        <div>
+          <label class="field-label" for="auth-pass">Mật khẩu</label>
+          <input class="input" id="auth-pass" name="password" type="password" required minlength="8" autocomplete="${t === "login" ? "current-password" : "new-password"}">
+          ${t === "register" ? `<p class="field-help">Ít nhất 8 ký tự. Tài khoản mới là người dùng thường — quản trị viên có thể cấp quyền quản trị sau.</p>` : ""}
+        </div>
+        <div id="auth-msg" aria-live="polite"></div>
+        <button class="btn btn-primary" type="submit">${t === "login" ? "Đăng nhập" : "Tạo tài khoản"}</button>
+      </form>
+    </section>`;
+  }
+
+  function bindLoginView() {
+    $$("[data-auth-tab]").forEach((b) => b.addEventListener("click", () => {
+      state.login.tab = b.dataset.authTab;
+      morph(() => renderView("login"));
+    }));
+    $("#auth-user").focus();
+    $("#auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("#auth-form button[type=submit]"), msg = $("#auth-msg");
+      const body = JSON.stringify({ username: $("#auth-user").value.trim(), password: $("#auth-pass").value });
+      btn.disabled = true;
+      const url = state.login.tab === "login" ? "/api/auth/login" : "/api/auth/register";
+      const data = await api(url, { method: "POST", headers: { "Content-Type": "application/json" }, body })
+        .catch(() => ({ error: "Không kết nối được tới máy chủ." }));
+      btn.disabled = false;
+      if (data.error) { msg.innerHTML = alertHTML(data.error); return; }
+      const next = state.next && data.permissions.includes(ROUTES[state.next].perm) ? state.next : DEFAULT_ROUTE;
+      state.next = null;
+      history.replaceState(null, "", `#/${next}`);
+      applyMe(data);
+    });
+  }
+
+  function usersViewHTML() {
+    return `<section aria-labelledby="sys-title"><h2 class="section-title" id="sys-title">Trạng thái hệ thống</h2><div id="sys-slot">${loadingHTML("Đang tải trạng thái...")}</div></section>
+      <section aria-labelledby="users-title"><h2 class="section-title" id="users-title">Tài khoản</h2><div id="users-slot">${state.users.html || loadingHTML("Đang tải danh sách tài khoản...")}</div></section>`;
+  }
+
+  function sysHTML(s) {
+    if (s.error && !("ready" in s)) return alertHTML(s.error);
+    const flag = (st, label) => `<b class="${st === true ? "ok" : st === false ? "bad" : "wait"}">${label}</b>`;
+    const num = (v) => (v == null ? "—" : Number(v).toLocaleString("vi-VN"));
+    const items = [
+      ["Mô hình lời hát (Whisper + SBERT)", s.error ? flag(false, "Lỗi") : flag(s.ready || null, s.ready ? "Sẵn sàng" : esc(s.stage))],
+      ["Audio encoder (CLAP)", s.clap_error ? flag(false, "Lỗi") : flag(s.clap_ready || null, s.clap_ready ? "Sẵn sàng" : "Đang nạp")],
+      ["ASR", `<b>${esc(s.asr || "—")}</b>`],
+      ["Bài hát trong MongoDB", s.tracks_error ? flag(false, "Không kết nối") : `<b>${num(s.tracks)}</b>`],
+      ["Vector lời (FAISS)", `<b>${num(s.lyrics_vectors)}</b>`],
+      ["Tài khoản", `<b>${s.accounts.total}</b><small>${s.accounts.admins} quản trị viên</small>`],
+    ];
+    return `<div class="stat-grid">${items.map(([k, v]) => `<div class="stat"><span>${k}</span>${v}</div>`).join("")}</div>`
+      + (s.error ? alertHTML(s.error) : "");
+  }
+
+  function usersTableHTML(data) {
+    if (data.error) return alertHTML(data.error);
+    const rows = data.users.map((u) => {
+      const self = u.id === data.me;
+      return `<tr data-id="${u.id}" data-name="${esc(u.username)}">
+        <td><span class="user-cell"><span class="avatar sm" aria-hidden="true">${esc(initialsOf(u.username))}</span><b>${esc(u.username)}</b>${self ? '<small class="you">Bạn</small>' : ""}</span></td>
+        <td>${new Date(u.created_at * 1000).toLocaleDateString("vi-VN")}</td>
+        <td><label class="switch" title="${self ? "Không thể tự đổi vai trò của chính mình" : "Cấp / thu hồi quyền quản trị"}">
+          <input type="checkbox" data-role ${u.role === "admin" ? "checked" : ""} ${self ? "disabled" : ""} aria-label="Quyền quản trị cho ${esc(u.username)}">
+          <span class="switch-track" aria-hidden="true"></span><span class="role role-${u.role}">${ROLE_LABEL[u.role]}</span>
+        </label></td>
+        <td class="col-act">${self ? "" : `<button class="btn-icon danger" data-del aria-label="Xóa tài khoản ${esc(u.username)}" title="Xóa tài khoản">${icon("trash")}</button>`}</td>
+      </tr>`;
+    }).join("");
+    return `<div class="card table-card"><table class="users-table">
+      <thead><tr><th>Tài khoản</th><th>Ngày tạo</th><th>Quyền quản trị</th><th class="col-act"></th></tr></thead>
+      <tbody>${rows}</tbody></table></div><div id="users-msg" aria-live="polite"></div>`;
+  }
+
+  async function loadUsers() {
+    const data = await api("/api/admin/users").catch(() => ({ error: "Không kết nối được tới máy chủ." }));
+    if (state.route !== "users") return;
+    state.users.html = usersTableHTML(data);
+    $("#users-slot").innerHTML = state.users.html;
+  }
+
+  function bindUsersView() {
+    api("/api/admin/system").catch(() => ({ error: "Không kết nối được tới máy chủ." }))
+      .then((s) => { if (state.route === "users") $("#sys-slot").innerHTML = sysHTML(s); });
+    loadUsers();
+    const slot = $("#users-slot");
+    const say = (m, kind) => { const el = $("#users-msg"); if (el) el.innerHTML = m ? alertHTML(m, kind) : ""; };
+    slot.addEventListener("change", async (e) => {
+      const cb = e.target.closest("[data-role]");
+      if (!cb) return;
+      const id = cb.closest("tr").dataset.id;
+      cb.disabled = true;
+      const data = await api(`/api/admin/users/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: cb.checked ? "admin" : "user" }) });
+      await loadUsers();
+      say(data.error || (data.user.role === "admin"
+        ? `Đã cấp quyền quản trị cho “${data.user.username}”. Người này cần đăng nhập lại để nhận quyền mới.`
+        : `Đã thu hồi quyền quản trị của “${data.user.username}”.`), data.error ? "" : "info");
+    });
+    slot.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-del]");
+      if (!b) return;
+      const row = b.closest("tr"), name = row.dataset.name;
+      if (!confirm(`Xóa vĩnh viễn tài khoản “${name}”? Thao tác không thể hoàn tác.`)) return;
+      const data = await api(`/api/admin/users/${row.dataset.id}`, { method: "DELETE" });
+      await loadUsers();
+      say(data.error || `Đã xóa tài khoản “${name}”.`, data.error ? "" : "info");
+    });
+  }
+
+
+  // =========================================================
   // STATUS
   // =========================================================
   async function pollStatus() {
@@ -1078,9 +1284,18 @@
   }
 
   // ---------------- Boot ----------------
-  renderNav();
-  window.addEventListener("hashchange", navigate);
+  window.addEventListener("hashchange", () => navigate());
+  document.addEventListener("click", (e) => {
+    const box = $("#account");
+    if (box.classList.contains("open") && !box.contains(e.target)) {
+      box.classList.remove("open");
+      $("#account-toggle")?.setAttribute("aria-expanded", "false");
+    }
+  });
   if (!location.hash) history.replaceState(null, "", `#/${DEFAULT_ROUTE}`);
-  navigate();
+  renderNav();
+  renderAccount();
+  // Chờ biết quyền trước khi vẽ trang, để deep link #/agent của admin không bị đẩy sang trang đăng nhập
+  refreshMe().finally(() => { if (!state.route) navigate(); });
   pollStatus();
 })();

@@ -6,8 +6,13 @@ x-app-env: &app-env
   MONGO_URI: mongodb://mongo:27017/
   QDRANT_HOST: qdrant
   QDRANT_PORT: "6333"
+  # Admin dau tien (tao khi API khoi dong neu chua co) — dat trong .env, KHONG ghi gia tri that vao day
+  ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+  AUTH_SECRET: ${AUTH_SECRET:-}
 x-app-volumes: &app-volumes
   - ./dataset:/home/user/app/dataset      # snippets + dataset_processed.json
+  - auth_data:/home/user/app/data         # users.db (tai khoan) + .auth_secret
 
 services:
   mongo:
@@ -46,3 +51,4 @@ services:
 volumes:
   mongo_data:
   qdrant_data:
+  auth_data:

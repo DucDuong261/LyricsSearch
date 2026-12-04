@@ -20,3 +20,6 @@ models/
 junit.xml
 coverage.xml
 .vercel/
+
+# Tài khoản (SQLite) & bí mật ký phiên — không commit
+data/

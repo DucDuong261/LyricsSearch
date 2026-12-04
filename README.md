@@ -118,6 +118,25 @@ Truy cập trình duyệt tại: `http://localhost:8501`
 ```
 Truy cập trình duyệt tại: `http://localhost:8000`
 
+#### Tài khoản & phân quyền (RBAC)
+Khách và tài khoản thường chỉ thấy phần **Nhận diện** (thông minh, qua lời hát, gõ lời) và **Phân tích tín hiệu**.
+Quản trị viên thấy thêm nhóm **Quản trị**: Thu thập nhạc mới (AI Data Agent), Đánh giá WER/CER, Tài khoản & hệ thống.
+
+| Quyền | guest / user | admin | Endpoint |
+|---|:-:|:-:|---|
+| `search` (UC01–UC04) | ✓ | ✓ | `/api/search/*` |
+| `analyze` (UC05) | ✓ | ✓ | `/api/analyze`, `/api/tracks` |
+| `stats.view` (UC06) | | ✓ | `/api/wer` |
+| `agent.run` (UC10–UC12) | | ✓ | `/api/agent` |
+| `system.view` (UC13) | | ✓ | `/api/admin/system` |
+| `users.manage` | | ✓ | `/api/admin/users` |
+
+- Tài khoản tự đăng ký luôn là `user`; chỉ admin mới cấp/thu hồi quyền quản trị (trang *Tài khoản & hệ thống*).
+- Admin đầu tiên: đặt `ADMIN_USERNAME` / `ADMIN_PASSWORD` trong `.env` (xem `.env.example`), hoặc chạy
+  `python -m webapp.auth create-admin <tên>`. Lệnh khác: `list`, `promote <tên>`, `reset-password <tên>`.
+- Tài khoản lưu ở `data/users.db` (SQLite, mật khẩu băm scrypt), phiên là cookie HttpOnly ký HMAC.
+  Đổi vai trò / mật khẩu sẽ hủy mọi phiên cũ của tài khoản đó. Không thể tự hạ quyền mình hay xóa admin cuối cùng.
+
 ### 5. Chạy demo qua dòng lệnh (CLI)
 ```bash
 ./venv/bin/python demo.py
