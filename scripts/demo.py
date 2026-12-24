@@ -2,7 +2,7 @@ import faiss
 import json
 import numpy as np
 from sentence_transformers import SentenceTransformer
-from config import (
+from lyricssearch.config import (
     get_tracks_collection, SBERT_MODEL,
     FAISS_INDEX_PATH, ID_MAPPING_PATH
 )

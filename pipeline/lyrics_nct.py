@@ -7,7 +7,7 @@ import re
 import requests
 from bs4 import BeautifulSoup
 import urllib.parse
-from config import get_tracks_collection
+from lyricssearch.config import get_tracks_collection
 
 tracks_col = get_tracks_collection()
 

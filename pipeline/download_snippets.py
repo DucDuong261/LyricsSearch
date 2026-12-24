@@ -4,7 +4,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import os
 import subprocess
-from config import get_tracks_collection, SNIPPETS_DIR
+from lyricssearch.config import get_tracks_collection, SNIPPETS_DIR
 
 # ==========================================
 # CẤU HÌNH HỆ THỐNG (Singleton từ config.py)

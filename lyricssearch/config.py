@@ -22,7 +22,7 @@ from dotenv import load_dotenv
 # Xác định thư mục gốc của project (nơi chứa file config.py này)
 # Sử dụng Path.resolve() để đảm bảo đường dẫn tuyệt đối, bất kể script
 # được gọi từ thư mục nào (vd: pipeline/, tests/, hoặc root).
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # Load biến môi trường từ file .env tại thư mục gốc project
 load_dotenv(PROJECT_ROOT / ".env")

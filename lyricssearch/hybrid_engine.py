@@ -17,8 +17,8 @@ import time
 
 import numpy as np
 
-from audio_utils import load_audio, best_window, peak_normalize
-from config import (
+from lyricssearch.audio_utils import load_audio, best_window, peak_normalize
+from lyricssearch.config import (
     SAMPLE_RATE, MAX_QUERY_DURATION, MIN_AUDIO_DURATION,
     HYBRID_WEIGHT_LYRICS, HYBRID_WEIGHT_AUDIO, HYBRID_AGREEMENT_BONUS,
     HYBRID_SKIP_AUDIO_SCORE, HYBRID_SKIP_AUDIO_MARGIN,
@@ -36,7 +36,7 @@ def transcribe_array(whisper_model, audio, sr=SAMPLE_RATE):
 
 def _legacy_lyrics_candidates(text, sbert_model, index, chunk_mapping, tracks_col, top_k=15):
     """Đường cũ (chỉ SBERT + FAISS) — dùng khi không truyền LyricsRetriever."""
-    from lyrics_retriever import _resolve_path
+    from lyricssearch.lyrics_retriever import _resolve_path
     query_vector = sbert_model.encode([text], normalize_embeddings=True)
     fetch_k = min(40, index.ntotal)
     distances, indices = index.search(np.array(query_vector).astype("float32"), fetch_k)
@@ -170,8 +170,8 @@ def search_hybrid(audio_path, whisper_model, sbert_model, index, chunk_mapping, 
         s2 = lyrics_candidates[1]["lyrics_score"] if len(lyrics_candidates) > 1 else 0.0
         confident = s1 >= HYBRID_SKIP_AUDIO_SCORE and (s1 - s2) >= HYBRID_SKIP_AUDIO_MARGIN
     # DEF-05: nhập muộn để _fuse và các hàm thuần dùng được khi chưa cài PyTorch/CLAP
-    import audio_encoder
-    from audio_encoder import search_by_audio_array
+    from lyricssearch import audio_encoder
+    from lyricssearch.audio_encoder import search_by_audio_array
     audio_candidates = []
     t = time.perf_counter()
     skip_reason = None

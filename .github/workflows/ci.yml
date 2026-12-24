@@ -25,9 +25,9 @@ jobs:
       - name: Cai dat phu thuoc Python
         run: python -m pip install -r requirements-ci.txt
       - name: Kiem tra cu phap
-        run: python -m compileall -q audio_utils.py audio_preprocess.py audio_analysis.py audio_encoder.py hybrid_engine.py asr_engine.py lyrics_retriever.py config.py webapp experiments deploy
+        run: python -m compileall -q lyricssearch scripts streamlit_app webapp experiments deploy
       - name: Chay kiem thu (bo qua test cham)
-        run: python -m pytest -m "not slow" --cov=audio_utils --cov=audio_preprocess --cov=audio_analysis --cov=hybrid_engine --cov=webapp.server --cov-report=term --cov-report=xml --junitxml=junit.xml
+        run: python -m pytest -m "not slow" --cov=lyricssearch.audio_utils --cov=lyricssearch.audio_preprocess --cov=lyricssearch.audio_analysis --cov=lyricssearch.hybrid_engine --cov=webapp.server --cov-report=term --cov-report=xml --junitxml=junit.xml
       - name: Luu bao cao kiem thu
         if: always()
         uses: actions/upload-artifact@v4

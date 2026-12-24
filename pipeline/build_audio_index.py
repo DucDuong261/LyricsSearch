@@ -20,7 +20,7 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 import laion_clap
 
-from config import (
+from lyricssearch.config import (
     get_tracks_collection, get_qdrant_client,
     QDRANT_COLLECTION, CLAP_MODEL,
     CLAP_SAMPLE_RATE, SNIPPETS_DIR

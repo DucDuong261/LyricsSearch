@@ -35,7 +35,7 @@ import requests
 from difflib import SequenceMatcher
 from ytmusicapi import YTMusic
 
-from config import (
+from lyricssearch.config import (
     get_tracks_collection, get_qdrant_client,
     QDRANT_COLLECTION, CLAP_SAMPLE_RATE, SNIPPETS_DIR,
     FAISS_INDEX_PATH, ID_MAPPING_PATH, SBERT_MODEL

@@ -40,7 +40,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from config import get_tracks_collection, DATASET_DIR, PROJECT_ROOT, SAMPLE_RATE  # noqa: E402
+from lyricssearch.config import get_tracks_collection, DATASET_DIR, PROJECT_ROOT, SAMPLE_RATE  # noqa: E402
 
 FULL_AUDIO_DIR = DATASET_DIR / "full_audio"
 LABEL_DIR = DATASET_DIR / "asr_labels"
@@ -266,7 +266,7 @@ def _estimate_offset(engine, path, lines, probe_start, probe_len=30.0):
 
 
 def cmd_verify(args):
-    from asr_engine import ASREngine
+    from lyricssearch.asr_engine import ASREngine
     LABEL_DIR.mkdir(parents=True, exist_ok=True)
     offsets = json.load(open(OFFSETS_PATH, encoding="utf-8")) if OFFSETS_PATH.exists() else {}
     engine = ASREngine()

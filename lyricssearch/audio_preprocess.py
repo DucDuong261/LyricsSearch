@@ -249,7 +249,7 @@ def compare_wer_before_after(tracks_sample, whisper_pipeline, sr=16000):
         List of comparison results
     """
     from jiwer import wer as compute_wer
-    from evaluation import normalize_text, extract_lyrics_at_timerange
+    from lyricssearch.evaluation import normalize_text, extract_lyrics_at_timerange
 
     results = []
 
@@ -315,7 +315,7 @@ def compare_wer_before_after(tracks_sample, whisper_pipeline, sr=16000):
 if __name__ == "__main__":
     import glob
 
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     SNIPPETS_DIR = os.path.join(BASE_DIR, "dataset", "snippets")
     OUTPUT_DIR = os.path.join(BASE_DIR, "dataset", "preprocessed_samples")
     os.makedirs(OUTPUT_DIR, exist_ok=True)

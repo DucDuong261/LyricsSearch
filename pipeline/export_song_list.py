@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from config import get_tracks_collection, PROJECT_ROOT
+from lyricssearch.config import get_tracks_collection, PROJECT_ROOT
 
 def extract_all_songs():
     print("Đang kết nối vào Database...")
@@ -28,7 +28,7 @@ def extract_all_songs():
     print("="*50)
 
     # Lưu ra file text để dễ copy/paste tìm kiếm
-    output_filename = str(PROJECT_ROOT / "danh_sach_bai_hat.txt")
+    output_filename = str(PROJECT_ROOT / "docs" / "song_list.txt")
     with open(output_filename, "w", encoding="utf-8") as f:
         f.write(f"TỔNG SỐ BÀI HÁT: {len(song_list)}\n")
         f.write("="*50 + "\n")

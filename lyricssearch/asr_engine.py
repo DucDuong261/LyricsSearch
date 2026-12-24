@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from config import (
+from lyricssearch.config import (
     PROJECT_ROOT, SAMPLE_RATE, WHISPER_LANGUAGE, WHISPER_MODEL,
     ASR_BACKEND, ASR_MODEL, ASR_COMPUTE_TYPE, ASR_BEAM_SIZE, ASR_CPU_THREADS,
     ASR_LANGUAGE, ASR_LANGUAGES,

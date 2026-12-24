@@ -2,7 +2,7 @@ import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 import json
-from config import get_tracks_collection, SBERT_MODEL, FAISS_INDEX_PATH, ID_MAPPING_PATH
+from lyricssearch.config import get_tracks_collection, SBERT_MODEL, FAISS_INDEX_PATH, ID_MAPPING_PATH
 
 # 1. Kết nối MongoDB (Singleton từ config.py)
 tracks_col = get_tracks_collection()

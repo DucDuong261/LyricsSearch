@@ -8,9 +8,9 @@ benchmark_asr.py — So sánh cấu hình ASR + retrieval trên nhãn lời đ�
   - Dòng "oracle": dùng chính lời đúng làm truy vấn → trần của retrieval
 
 Ví dụ:
-  python benchmark_asr.py --asr fw:small hf:openai/whisper-small --n 60
-  python benchmark_asr.py --asr fw:small fw:models/phowhisper-small-ct2 --n 150
-  python benchmark_asr.py --labels dataset/asr_labels/query_snippet.jsonl --split all
+  python -m scripts.benchmark_asr --asr fw:small hf:openai/whisper-small --n 60
+  python -m scripts.benchmark_asr --asr fw:small fw:models/phowhisper-small-ct2 --n 150
+  python -m scripts.benchmark_asr --labels dataset/asr_labels/query_snippet.jsonl --split all
 
 Nhãn tạo bởi: python pipeline/build_asr_labels.py segment
 Lưu ý: WER chỉ đáng tin trên bài đã verify lệch mốc (offset_verified=true);
@@ -29,11 +29,11 @@ from pathlib import Path
 
 import numpy as np
 
-from config import (
+from lyricssearch.config import (
     PROJECT_ROOT, DATASET_DIR, SBERT_MODEL, FAISS_INDEX_PATH, ID_MAPPING_PATH,
     get_tracks_collection,
 )
-from lyrics_retriever import LyricsRetriever, fold
+from lyricssearch.lyrics_retriever import LyricsRetriever, fold
 from pipeline.build_asr_labels import load_clip, load_jsonl
 
 BENCH_DIR = DATASET_DIR / "benchmarks"
@@ -52,7 +52,7 @@ def error_rate(ref, hyp):
 
 
 def make_engine(spec):
-    from asr_engine import ASREngine
+    from lyricssearch.asr_engine import ASREngine
     backend, _, model = spec.partition(":")
     backend = {"fw": "faster-whisper", "hf": "hf"}.get(backend, backend)
     return ASREngine(backend=backend, model=model or None)

@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 import soundfile as sf
 
-from audio_utils import load_audio, best_window, peak_normalize
+from lyricssearch.audio_utils import load_audio, best_window, peak_normalize
 from tests.conftest import make_music, SR
 
 

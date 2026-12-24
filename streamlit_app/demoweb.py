@@ -6,21 +6,25 @@ import torch
 import librosa
 import os
 import tempfile
+import sys
+from pathlib import Path
 from textwrap import dedent
 import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from sentence_transformers import SentenceTransformer
 from transformers import pipeline
 from audio_recorder_streamlit import audio_recorder
 
-from config import (
+from lyricssearch.config import (
     get_tracks_collection, PROJECT_ROOT,
     FAISS_INDEX_PATH, ID_MAPPING_PATH,
     WHISPER_MODEL, WHISPER_LANGUAGE, SBERT_MODEL,
     MIN_AUDIO_DURATION, LYRICS_SEARCH_THRESHOLD
 )
-from audio_encoder import validate_audio_duration
-from hybrid_engine import search_hybrid
-from ui_components import (
+from lyricssearch.audio_encoder import validate_audio_duration
+from lyricssearch.hybrid_engine import search_hybrid
+from streamlit_app.ui_components import (
     save_audio_to_temp, cleanup_temp_file,
     display_hybrid_results,
     display_lyrics_results
@@ -651,7 +655,7 @@ elif menu == "📊 Phân tích Tín hiệu Âm thanh":
 
         if os.path.exists(audio_file):
             with st.spinner("Đang trích xuất đặc trưng tín hiệu..."):
-                from audio_analysis import extract_audio_features, plot_full_analysis, get_feature_summary
+                from lyricssearch.audio_analysis import extract_audio_features, plot_full_analysis, get_feature_summary
                 features = extract_audio_features(audio_file)
 
                 # Hiển thị thông số kỹ thuật
@@ -684,7 +688,7 @@ elif menu == "📊 Phân tích Tín hiệu Âm thanh":
     if uploaded_analysis and st.button("📊 Phân tích file tải lên", use_container_width=True):
         with st.spinner("Đang phân tích..."):
             tmp_path = save_audio_to_temp(uploaded_analysis.getvalue())
-            from audio_analysis import extract_audio_features, plot_full_analysis, get_feature_summary
+            from lyricssearch.audio_analysis import extract_audio_features, plot_full_analysis, get_feature_summary
             features = extract_audio_features(tmp_path)
             summary = get_feature_summary(features)
             st.markdown("#### 📋 Thông số")
@@ -704,7 +708,7 @@ elif menu == "📈 Đánh giá WER/CER":
 
     results_path = os.path.join(BASE_DIR, "dataset", "wer_evaluation_results.json")
     if not os.path.exists(results_path):
-        st.warning("⚠️ Chưa có kết quả đánh giá. Chạy `python evaluation.py` trước.")
+        st.warning("⚠️ Chưa có kết quả đánh giá. Chạy `python -m lyricssearch.evaluation` trước.")
     else:
         with open(results_path, 'r', encoding='utf-8') as f:
             eval_data = json.load(f)

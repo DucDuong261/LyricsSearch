@@ -45,7 +45,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from webapp import auth  # noqa: E402
-from config import (  # noqa: E402
+from lyricssearch.config import (  # noqa: E402
     get_tracks_collection, DATASET_DIR,
     FAISS_INDEX_PATH, ID_MAPPING_PATH,
     WHISPER_MODEL, WHISPER_LANGUAGE, SBERT_MODEL,
@@ -67,7 +67,7 @@ _infer_lock = threading.Lock()
 def _load_all_systems():
     try:
         from sentence_transformers import SentenceTransformer
-        from asr_engine import ASREngine
+        from lyricssearch.asr_engine import ASREngine
 
         _state["stage"] = "Đang nạp Whisper..."
         _models["whisper"] = ASREngine()
@@ -87,7 +87,7 @@ def _load_all_systems():
     # CLAP nặng (~600MB): nạp sẵn ngay sau khi nhánh lời đã dùng được,
     # để request hybrid đầu tiên không phải chờ thêm 10-20s.
     try:
-        from audio_encoder import warmup_clap
+        from lyricssearch.audio_encoder import warmup_clap
         warmup_clap()  # không giữ _infer_lock: CLAP có khóa nạp riêng, request lời không phải chờ
         _state["clap_ready"] = True
     except Exception as e:  # CLAP lỗi không chặn tìm kiếm qua lời
@@ -97,7 +97,7 @@ def _load_all_systems():
 def _load_lyrics_index():
     """Nạp (hoặc nạp lại sau khi AI Agent cập nhật) FAISS index + chỉ mục chịu lỗi."""
     import faiss
-    from lyrics_retriever import LyricsRetriever
+    from lyricssearch.lyrics_retriever import LyricsRetriever
     _models["index"] = faiss.read_index(str(FAISS_INDEX_PATH))
     with open(str(ID_MAPPING_PATH), "r", encoding="utf-8") as f:
         _models["mapping"] = json.load(f)
@@ -235,11 +235,11 @@ def _round_timings(t):
 
 def _run_audio_search(mode, audio_path):
     import time
-    from audio_utils import load_audio, best_window, peak_normalize
-    from config import MAX_QUERY_DURATION
+    from lyricssearch.audio_utils import load_audio, best_window, peak_normalize
+    from lyricssearch.config import MAX_QUERY_DURATION
 
     if mode == "hybrid":
-        from hybrid_engine import search_hybrid
+        from lyricssearch.hybrid_engine import search_hybrid
         timings = {}
         results, trans, msg = search_hybrid(
             audio_path, _models["whisper"], _models["sbert"], _models["index"],
@@ -384,7 +384,7 @@ async def list_tracks(request):
 
 
 def _analyze_file(path, title):
-    from audio_analysis import extract_audio_features, plot_full_analysis, get_feature_summary
+    from lyricssearch.audio_analysis import extract_audio_features, plot_full_analysis, get_feature_summary
     features = extract_audio_features(path)
     return {
         "title": title,
@@ -432,7 +432,7 @@ async def analyze(request):
 async def wer_stats(request):
     path = DATASET_DIR / "wer_evaluation_results.json"
     if not path.exists():
-        return JSONResponse({"error": "Chưa có kết quả đánh giá. Chạy `python evaluation.py` trước."}, status_code=404)
+        return JSONResponse({"error": "Chưa có kết quả đánh giá. Chạy `python -m lyricssearch.evaluation` trước."}, status_code=404)
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
     return JSONResponse({

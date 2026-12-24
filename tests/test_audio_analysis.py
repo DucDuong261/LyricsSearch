@@ -2,7 +2,7 @@
 import numpy as np
 import soundfile as sf
 
-from audio_analysis import extract_audio_features, get_feature_summary
+from lyricssearch.audio_analysis import extract_audio_features, get_feature_summary
 from tests.conftest import SR
 
 

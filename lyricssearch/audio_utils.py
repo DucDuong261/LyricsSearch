@@ -6,7 +6,7 @@ Tiện ích âm thanh dùng chung: giải mã file MỘT lần, chọn đoạn n
 
 import numpy as np
 
-from config import SAMPLE_RATE
+from lyricssearch.config import SAMPLE_RATE
 
 
 def load_audio(path, sr=SAMPLE_RATE):

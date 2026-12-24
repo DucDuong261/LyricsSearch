@@ -21,7 +21,7 @@ import unicodedata
 
 import numpy as np
 
-from config import (
+from lyricssearch.config import (
     RETRIEVER_WEIGHT_SBERT, RETRIEVER_WEIGHT_NGRAM, RETRIEVER_WEIGHT_FUZZY,
     RETRIEVER_WINDOW_LINES, RETRIEVER_CANDIDATES, PROJECT_ROOT,
 )

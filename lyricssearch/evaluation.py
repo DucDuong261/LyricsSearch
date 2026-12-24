@@ -25,7 +25,7 @@ MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/")
 DB_NAME = os.getenv("DB_NAME", "lyrics_recognition")
 COLLECTION_NAME = os.getenv("COLLECTION_NAME", "tracks")
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS_DIR = os.path.join(BASE_DIR, "dataset")
 os.makedirs(RESULTS_DIR, exist_ok=True)
 

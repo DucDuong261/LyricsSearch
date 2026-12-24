@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 pytest.importorskip("laion_clap")
-import audio_encoder  # noqa: E402
+from lyricssearch import audio_encoder  # noqa: E402
 from tests.conftest import snippet_files, make_music, SR  # noqa: E402
 
 
@@ -29,7 +29,7 @@ def test_en04_search_skips_when_qdrant_down(monkeypatch, music):
 
 
 def test_en05_qdrant_unreachable_marks_down(monkeypatch):
-    import config
+    from lyricssearch import config
     monkeypatch.setattr(config, "QDRANT_PORT", 1)
     monkeypatch.setattr(audio_encoder, "_qdrant_down_until", 0.0)
     assert audio_encoder.qdrant_available() is False

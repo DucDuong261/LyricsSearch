@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import json
-from config import get_tracks_collection, PROJECT_ROOT
+from lyricssearch.config import get_tracks_collection, PROJECT_ROOT
 
 DATASET_FILE = PROJECT_ROOT / "dataset" / "dataset_processed.json"
 

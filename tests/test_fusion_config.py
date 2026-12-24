@@ -4,8 +4,8 @@ import re
 
 import pytest
 
-import config
-from hybrid_engine import _fuse
+from lyricssearch import config
+from lyricssearch.hybrid_engine import _fuse
 from tests.conftest import ROOT
 
 
@@ -70,7 +70,7 @@ def test_cf03_min_less_than_max_query():
 
 def test_cf04_clap_model_name_matches_loaded_checkpoint():
     """Ten mo hinh trong config phai mo ta dung kien truc ma audio_encoder that su nap."""
-    src = (ROOT / "audio_encoder.py").read_text(encoding="utf-8")
+    src = (ROOT / "lyricssearch" / "audio_encoder.py").read_text(encoding="utf-8")
     amodel = re.search(r"amodel\s*=\s*['\"]([^'\"]+)['\"]", src).group(1)
     assert amodel.lower() in config.CLAP_MODEL.lower()
 

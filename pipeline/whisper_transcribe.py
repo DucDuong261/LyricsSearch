@@ -6,7 +6,7 @@ import os
 import torch
 import librosa
 from transformers import pipeline
-from config import get_tracks_collection, WHISPER_MODEL, WHISPER_LANGUAGE
+from lyricssearch.config import get_tracks_collection, WHISPER_MODEL, WHISPER_LANGUAGE
 
 # ==========================================
 # 1. CẤU HÌNH CƠ SỞ DỮ LIỆU (Singleton từ config.py)

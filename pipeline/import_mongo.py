@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import json
 import os
 from pymongo import TEXT, ASCENDING
-from config import get_tracks_collection, MONGO_URI, DB_NAME, COLLECTION_NAME, PROJECT_ROOT
+from lyricssearch.config import get_tracks_collection, MONGO_URI, DB_NAME, COLLECTION_NAME, PROJECT_ROOT
 
 def import_data():
     tracks_col = get_tracks_collection()

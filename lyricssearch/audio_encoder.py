@@ -20,7 +20,7 @@ import numpy as np
 import librosa
 import laion_clap
 
-from config import (
+from lyricssearch.config import (
     get_qdrant_client, get_tracks_collection,
     QDRANT_COLLECTION, CLAP_SAMPLE_RATE,
     MIN_AUDIO_DURATION, SAMPLE_RATE, AUDIO_SEARCH_LIMIT,
@@ -63,7 +63,7 @@ def qdrant_available():
     if time.monotonic() < _qdrant_down_until:
         return False
     import socket
-    from config import QDRANT_HOST, QDRANT_PORT
+    from lyricssearch.config import QDRANT_HOST, QDRANT_PORT
     try:
         socket.create_connection((QDRANT_HOST, QDRANT_PORT), timeout=0.3).close()
         return True
@@ -124,7 +124,7 @@ def encode_audio_array(audio, sr):
     if sr != CLAP_SAMPLE_RATE:
         audio = librosa.resample(audio, orig_sr=sr, target_sr=CLAP_SAMPLE_RATE)
     # DEF-06: chuẩn hóa đỉnh để vector không phụ thuộc âm lượng (áp dụng cả lúc lập chỉ mục và truy vấn)
-    from audio_utils import peak_normalize
+    from lyricssearch.audio_utils import peak_normalize
     audio = peak_normalize(audio)
     embedding = model.get_audio_embedding_from_data(x=[audio], use_tensor=False)
     return embedding[0]  # Vector 512 chiều

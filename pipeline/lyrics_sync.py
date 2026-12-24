@@ -7,7 +7,7 @@ import re
 import time
 import requests
 from difflib import SequenceMatcher
-from config import get_tracks_collection
+from lyricssearch.config import get_tracks_collection
 
 # ==========================================
 # 1. CẤU HÌNH HỆ THỐNG (Singleton từ config.py)

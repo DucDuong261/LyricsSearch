@@ -6,7 +6,7 @@ import os
 import time
 import urllib.parse
 from ytmusicapi import YTMusic
-from config import get_tracks_collection
+from lyricssearch.config import get_tracks_collection
 
 # 1. KẾT NỐI MONGODB (Singleton từ config.py)
 tracks_col = get_tracks_collection()

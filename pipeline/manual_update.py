@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from config import get_tracks_collection
+from lyricssearch.config import get_tracks_collection
 
 tracks_col = get_tracks_collection()
 

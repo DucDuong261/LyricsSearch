@@ -9,9 +9,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from audio_analysis import extract_audio_features  # noqa: E402
-from audio_preprocess import estimate_snr_db, reduce_noise  # noqa: E402
-from audio_utils import best_window, load_audio, peak_normalize  # noqa: E402
+from lyricssearch.audio_analysis import extract_audio_features  # noqa: E402
+from lyricssearch.audio_preprocess import estimate_snr_db, reduce_noise  # noqa: E402
+from lyricssearch.audio_utils import best_window, load_audio, peak_normalize  # noqa: E402
 
 SR = 16000
 OUT = ROOT / "docs" / "test_evidence" / "perf_stages.json"
@@ -40,7 +40,7 @@ def main():
     }
     out = {"stages_ms": stages, "audio": f.name}
     try:
-        from audio_encoder import encode_audio_array
+        from lyricssearch.audio_encoder import encode_audio_array
         clip = y[: 15 * SR]
         out["clap_encode_ms"] = bench(lambda: encode_audio_array(clip, SR), 5)
     except Exception as e:  # pragma: no cover

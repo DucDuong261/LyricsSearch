@@ -225,8 +225,8 @@ def get_feature_summary(features):
 if __name__ == "__main__":
     import glob
 
-    SNIPPETS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dataset", "snippets")
-    OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dataset", "analysis_plots")
+    SNIPPETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dataset", "snippets")
+    OUTPUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dataset", "analysis_plots")
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
     # Lấy 3 file mẫu để demo

@@ -19,12 +19,12 @@ import faiss
 from sentence_transformers import SentenceTransformer
 from transformers import pipeline
 
-from config import (
+from lyricssearch.config import (
     get_tracks_collection, PROJECT_ROOT,
     FAISS_INDEX_PATH, ID_MAPPING_PATH,
     WHISPER_MODEL, WHISPER_LANGUAGE, SBERT_MODEL
 )
-from hybrid_engine import search_hybrid
+from lyricssearch.hybrid_engine import search_hybrid
 
 BASE_DIR = str(PROJECT_ROOT)
 OUTPUT_JSON = os.path.join(BASE_DIR, "dataset", "detailed_track_benchmark.json")

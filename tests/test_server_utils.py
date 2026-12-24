@@ -67,18 +67,18 @@ def test_sv09_clean_removes_warning_emoji():
 
 
 def test_as01_collapse_repeats_trims_hallucination():
-    from asr_engine import collapse_repeats
+    from lyricssearch.asr_engine import collapse_repeats
     assert collapse_repeats("em oi em oi em oi em oi") == "em oi em oi"
 
 
 def test_as02_collapse_repeats_keeps_normal_text():
-    from asr_engine import collapse_repeats
+    from lyricssearch.asr_engine import collapse_repeats
     s = "toi nho em rat nhieu"
     assert collapse_repeats(s) == s
 
 
 def test_as03_collapse_repeats_short_and_empty():
-    from asr_engine import collapse_repeats
+    from lyricssearch.asr_engine import collapse_repeats
     assert collapse_repeats("") == ""
     assert collapse_repeats(None) == ""
     assert collapse_repeats("a b") == "a b"

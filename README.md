@@ -4,7 +4,9 @@ Find a Vietnamese song from a short audio clip or from a few lines of its lyrics
 
 Live demo: https://lyricssearch.vercel.app
 
-The demo front end is hosted on Vercel. The AI backend runs on the author's own machine and is only online when that machine is running. To try the system at any time, run it locally (see [Run locally](#run-locally)).
+### Demo availability
+
+The web app on Vercel needs the backend server to be running. The server is **not online 24/7**: the product owner starts and stops it on demand. This is a personal project that is not yet aimed at wide deployment, and it has no dedicated hosting infrastructure. Searches on the demo only work while the server is on. To try the system at any time, run it locally (see [Run locally](#run-locally)).
 
 ## Features
 
@@ -136,8 +138,8 @@ python -m uvicorn webapp.server:app --port 8000
 Rebuild the indexes after the catalogue changes:
 
 ```bash
-python build_index_from_mongo.py       # lyrics -> FAISS
-python pipeline/build_audio_index.py   # audio -> CLAP -> Qdrant
+python -m scripts.build_index_from_mongo   # lyrics -> FAISS
+python pipeline/build_audio_index.py       # audio -> CLAP -> Qdrant
 ```
 
 Collect new songs:
@@ -156,16 +158,20 @@ python -m pytest
 ## Project layout
 
 ```
-config.py                  Central configuration
-asr_engine.py              Speech recognition
-lyrics_retriever.py        Error-tolerant lyrics search
-audio_encoder.py           CLAP encoder and Qdrant search
-hybrid_engine.py           Fusion of lyrics and audio results
-audio_analysis.py          Signal analysis
-webapp/                    API server, authentication and front end
-pipeline/                  Data collection and indexing
-tests/                     Automated tests
-benchmark_asr.py           ASR and retrieval benchmark
-experiments/               Audio robustness and timing experiments
-demoweb.py                 Earlier Streamlit interface
+lyricssearch/      Core package: configuration, ASR, retrieval, audio encoder, fusion, evaluation
+webapp/            API server, authentication and front end
+site/              Static front end served by Vercel
+pipeline/          Data collection and indexing
+scripts/           Benchmarks, index building, CLI demo, start scripts
+streamlit_app/     Earlier Streamlit interface
+experiments/       Audio robustness and timing experiments
+deploy/            Static site builder
+tests/             Automated tests
+dataset/           Song metadata, sample audio and benchmark results
+docs/              Design diagrams, test evidence, song list
+skill/             Stand-alone lyrics search skill
+lyrics_db.index    FAISS lyrics index (sample)
+id_mapping.json    Mapping from index rows to songs (sample)
 ```
+
+Command line tools are run from the project root, for example `python -m scripts.demo`.

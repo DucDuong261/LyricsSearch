@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import time
 import re
 import requests
-from config import get_tracks_collection
+from lyricssearch.config import get_tracks_collection
 
 tracks_col = get_tracks_collection()
 
