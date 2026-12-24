@@ -92,9 +92,9 @@ cd LyricsSearch
 | Lyrics index (`lyrics_db.index`, `id_mapping.json`) | 111 songs | 1,094 songs |
 | Audio snippets (`dataset/snippets/`) | 397 files | 1,423 files |
 
-The full index is larger than GitHub's file size limit. To reproduce the results above, ask the author for `LyricsSearch-data.zip` and extract it into the project folder, overwriting existing files. Do this before building the containers.
+The full index is larger than GitHub's file size limit. Download `LyricsSearch-data-index.zip` (about 250 MB) from [Google Drive](https://drive.google.com/drive/folders/1e0no-Wxh3dRtNQvVE5JUQjVHHi8qrLV4?usp=sharing) and extract it into the project folder, overwriting `lyrics_db.index` and `id_mapping.json`. Do this before building the containers.
 
-Without the archive the system still runs, but most songs cannot be found.
+The archive contains the lyrics index only. Audio matching uses the 397 snippets included in the repository. Without the archive the system still runs, but lyrics search covers only 111 songs.
 
 ### 2. Start
 
